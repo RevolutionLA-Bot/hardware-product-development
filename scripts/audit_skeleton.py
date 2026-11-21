@@ -64,7 +64,7 @@ def check_erc_drc():
 # ---------- 第一性原理断言示例 ----------
 def check_derived_dimension(measured, datasheet_edges):
     """期望值从 datasheet 公式算，不写死。例：中心距 = 内缘距 + 脚宽。"""
-    expected = sum(datasheet_edges)      # 不写 14.6，而是 12.6 + 2.0
+    expected = sum(datasheet_edges)      # 不写中心距结论值，而是 内缘距 + 脚宽
     rec('固定脚中心距=原厂公式', abs(measured - expected) < 0.05,
         f'实测 {measured:.3f} / 公式 {expected:.3f}')
 
@@ -124,7 +124,7 @@ def check_release_gate(manifest_path):
 
 
 def main():
-    print('MiniCam 风格现场核验（模板）')
+    print('硬件项目现场核验（模板）')
     check_erc_drc()
     # 按项目添加各分节：
     #   check_netlist_vs_pcb()       网表逐节点

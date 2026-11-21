@@ -13,4 +13,4 @@
 - 脚本：`stl_section_audit.py`、`release_gate.py`、`audit_skeleton.py`
 - 模板：评审报告、整改报告、发布清单
 
-案例来源：MiniCam 口袋相机项目 7 轮独立评审复盘。
+案例来源：一个真实口袋相机项目的 7 轮独立评审复盘（公开版已匿名化）。
