@@ -1,0 +1,25 @@
+{
+  "project": "example-product",
+  "rev": "V1.0",
+  "date": "2026-01-01",
+  "toolchain": {
+    "kicad": "10.0.x",
+    "idf": "5.x"
+  },
+  "files": {
+    "design.kicad_sch": {"sha256": "<sha256>"},
+    "design.kicad_pcb": {"sha256": "<sha256>"},
+    "fab/gerber.zip": {"sha256": "<sha256>"},
+    "fab/drill.zip": {"sha256": "<sha256>"},
+    "fab/BOM.csv": {"sha256": "<sha256>"},
+    "fab/CPL.csv": {"sha256": "<sha256>"},
+    "enclosure/lower.stl": {"sha256": "<sha256>"},
+    "enclosure/upper.stl": {"sha256": "<sha256>"},
+    "firmware/app.bin": {"sha256": "<sha256>", "version": "V1"}
+  },
+  "forbidden_tokens": ["V0.9", "old_path/", "12.6"],
+  "exclude_dirs": ["历史报告", "backup"],
+  "bom_csv": "fab/BOM.csv",
+  "cpl_csv": "fab/CPL.csv",
+  "refs": 32
+}
