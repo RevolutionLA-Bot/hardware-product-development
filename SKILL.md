@@ -1,6 +1,6 @@
 ---
 name: hardware-product-development
-description: 用可制造、可验证、可复现的方式开发实体硬件产品（PCB + 固件 + 3D 外壳 + 制造文件的一体化项目），也用于独立评审/复审别人（或 AI）生成的硬件设计。当用户要从零设计或改版一块电路板/带外壳的硬件产品，要跑 ERC/DRC、布线、Gerber/BOM/CPL、3D 打印外壳、固件联调，或要判断一个硬件项目"是不是真的能打样、有没有隐藏缺陷"时使用。核心是"阶段门 + 单一事实源 + 能证伪的验证 + 设计闭环与成品可用分离"，专治自证型检查、文档漂移、料号与封装不符、修复过冲和跨域返工。触发词：硬件产品设计、画 PCB、原理图、布线、打样、可制造、DFM/DFT、外壳设计、硬件评审、复审、找缺陷、DRC/ERC、Gerber、BOM、CPL、固件联调、摄像头/模组硬件集成。
+description: 用可制造、可验证、可复现的方式开发实体硬件产品（PCB + 固件 + 3D 外壳 + 制造文件的一体化项目），也用于独立评审/复审别人（或 AI）生成的硬件设计。当用户要从零设计或改版一块电路板/带外壳的硬件产品，要跑 ERC/DRC、布线、Gerber/BOM/CPL、3D 打印外壳、固件联调，或要判断一个硬件项目"是不是真的能打样、有没有隐藏缺陷"时使用。核心是"阶段门 + 单一事实源 + 能证伪的验证 + 设计闭环与成品可用分离"，专治自证型检查、文档漂移、料号与封装不符、修复过冲和跨域返工。触发词：硬件产品设计、画 PCB、原理图、布线、打样、可制造、DFM/DFT、外壳设计、硬件评审、复审、找缺陷、DRC/ERC、Gerber、BOM、CPL、固件联调、摄像头/模组硬件集成。若工作区存在 `_aihw` 工具链，优先用 `hw gates/manifest`、kicad-happy 与 FreeCAD MCP 做现场验证。
 agent_created: true
 ---
 
@@ -130,6 +130,25 @@ agent_created: true
 - 评审方也要自校准：先用已知好/坏样本验证判据，再下结论；被推翻时回读原始文件，不辩护。
 - 完整流程、严重度、报告模板见 `references/audit-playbook.md`。
 
+## 执行层：优先使用本地工具链（若存在）
+
+工作区若存在 `_aihw/bin/hw.py`，它是本 skill 的可选执行层：把阶段门变成现场命令，而不是口头检查。开工先探测：
+
+```bash
+python _aihw/bin/hw.py doctor
+```
+
+可用时按此顺序执行：
+
+1. `hw new <name> --path Projects/<name> --git` 建项目，先填 `project.json`、`docs/ICD.md`、需求/风险，再画图。
+2. 每轮改动后 `hw gates <proj>`：FAIL 必修；SKIP 必须在交付说明里解释；WARN 要判断是否可接受。
+3. 出制造包前 `hw manifest <proj>`，再跑一次 `hw gates`，确认清单对应最终文件。
+4. 需要深度分析时用 kicad-happy 的 `analyze_schematic.py`、`analyze_pcb.py --full`、`analyze_emc.py`。
+5. 固件构建用 PowerShell 加载 `_aihw/setup/env.ps1`；Git Bash 下 ESP-IDF 拒绝构建。
+6. FreeCAD MCP 仅在需要交互式外壳操作时启用；先确认 FreeCAD 已启动且 9875 RPC 在监听，不擅自重启 FreeCAD。
+
+工具不可用时，回退到本 skill 的 `scripts/` 与手工 `kicad-cli`；**工具缺失只降低自动化程度，不降低证据标准**。详细命令、状态含义、常见假 FAIL 见 `references/local-toolchain.md`。
+
 ## 交付口径（固定分栏）
 
 - **设计闭环（可签字）**：哪些模块已清零、各自证据（ERC/DRC 数字、逐节点比对、发布清单哈希）。
@@ -148,6 +167,7 @@ agent_created: true
 - `references/mechanical-enclosure.md` — 真实包络、截面法、行程分段、螺柱/顶杆/限位。
 - `references/supply-chain-and-sync.md` — 供应链核对、MPN/库存/替代料、三线版本同步、案例库。
 - `references/audit-playbook.md` — 评审角色、严重度、证据账本、报告模板、停止规则、命令附录。
+- `references/local-toolchain.md` — 本地执行层：hw doctor/new/gates/manifest、kicad-happy 深度分析、ESP-IDF 构建、FreeCAD MCP、假 FAIL 排查。
 - `scripts/audit_skeleton.py` — 现场核验骨架（现场重导 + 公式断言 + 反证）。
 - `scripts/stl_section_audit.py` — STL 水密/连通/截面/包络/干涉模板。
 - `scripts/release_gate.py` — 发布门禁：文件哈希、禁用版本 token、BOM/CPL 位号集合（PCB 位号由审计脚本另行核对）。

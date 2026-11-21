@@ -71,7 +71,8 @@ hardware-product-development/
 │   ├── electrical-firmware.md      # MCU/电源/USB/接口/DFT/上电/故障注入
 │   ├── mechanical-enclosure.md     # 真实包络、截面法、公差、螺丝咬合
 │   ├── supply-chain-and-sync.md    # 料号/库存/替代料/成本/版本同步
-│   └── audit-playbook.md           # 评审角色、严重度、证据账本、模板
+│   ├── audit-playbook.md           # 评审角色、严重度、证据账本、模板
+│   └── local-toolchain.md          # 可选执行层：hw 门禁、kicad-happy、ESP-IDF、FreeCAD MCP
 ├── scripts/
 │   ├── audit_skeleton.py           # 现场核验骨架（重导 + 公式 + 反证）
 │   ├── stl_section_audit.py        # STL 水密/连通/截面/干涉
@@ -155,6 +156,21 @@ python scripts/audit_skeleton.py
 ```
 
 这是模板：按项目实现 `check_erc_drc`、`check_netlist_vs_pcb`、`check_firmware_pinmap`、`check_release_gate` 等分节。三条铁律写在文件头。
+
+### 4. 本地执行层（可选）
+
+如果工作区带 `_aihw` 工程环境，skill 会优先用它把门禁真正跑起来：
+
+```bash
+python _aihw/bin/hw.py doctor                 # 探测工具链
+python _aihw/bin/hw.py new demo --path Projects/demo
+python _aihw/bin/hw.py gates Projects/demo     # ERC/DRC/Gerber/BOM/STL/固件/清单
+python _aihw/bin/hw.py manifest Projects/demo  # SHA256 发布清单
+```
+
+还可调用 kicad-happy 做原理图/PCB/EMC 深度分析；固件构建用 PowerShell 加载 `_aihw/setup/env.ps1`；FreeCAD MCP 用于交互式外壳操作。完整命令、状态含义与假 FAIL 排查见 [references/local-toolchain.md](references/local-toolchain.md)。
+
+没有 `_aihw` 时自动回退到上面的独立脚本，方法不变。
 
 ## 七轮返工复盘（匿名化案例）
 

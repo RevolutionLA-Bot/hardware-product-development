@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.1.0 — 2026-11-21
+
+加入可选的本地执行层，让 agent 能把阶段门真正跑起来。
+
+- 新增 `references/local-toolchain.md`：`hw doctor/new/gates/manifest`、kicad-happy 深度分析、ESP-IDF 构建、FreeCAD MCP、常见假 FAIL 排查。
+- `SKILL.md` 增加“执行层”章节：有 `_aihw` 工具链时优先现场验证，无工具时回退独立脚本，不降低证据标准。
+- README 增加本地执行层用法。
+- 明确边界：SKIP 不等于 PASS；工具退出码 0 不等于功能正确；MCP 不擅自重启 FreeCAD。
+
 ## v1.0.0 — 2026-11-21
 
 首个公开版本。
