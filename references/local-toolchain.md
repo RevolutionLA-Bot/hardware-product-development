@@ -165,6 +165,15 @@ uv run --directory <ws>/_toolchain/tools/freecad-mcp freecad-mcp --help
 - `audit/manifests/release-manifest.json`（交付哈希）；
 - 深度分析的原始输出（若使用 kicad-happy）。
 
+补充命令（已实现，便于快速查看而不重跑门禁）：
+
+```bash
+python _aihw/bin/hw.py status <proj>    # 查看最近一次门禁结论与 FAIL 项，不重跑
+python _aihw/bin/hw.py report <proj>    # 汇总最新门禁报告
+```
+
+`status` 只读最近一次结果；交付签字前仍须重跑 `hw gates`（现场证据，不读历史）。
+
 交付结论严格分三栏：**设计闭环 / 可打样 / 成品可用**。门禁只能支撑前两栏；实物阶段按 `references/staged-workflow.md` 和阶段 5 清单单独做。
 
 ## 10. 安全与边界

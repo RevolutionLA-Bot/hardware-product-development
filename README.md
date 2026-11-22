@@ -1,56 +1,52 @@
-# 硬件产品开发方法论（AI Agent Skill）
+# 硬件产品开发方法论 + MiniCam 完整实战项目
 
-> 让 AI Agent 把硬件项目从"看起来对"收敛到"可打样"的阶段门与验证纪律。
-> 来自一个真实口袋相机项目 **7 轮独立评审**的复盘：从"上电即失败、无法贴装、外壳装不起来"到"设计闭环、脚本可复现、采购链完整"。
+> 一套让 AI Agent 把硬件项目从"看起来对"收敛到"可打样"的阶段门与验证纪律，
+> 外加一个从零设计、历经 **7 轮独立评审** 的真实口袋相机项目 **全部正式交付物**。
 
-An Agent Skill for AI-driven hardware product development: stage gates, single source of truth, falsifiable verification, release gates, and mechanical/enclosure checks.
+An Agent Skill for AI-driven hardware product development — plus the complete, real deliverables
+of a pocket camera project that went through 7 independent review rounds: from "fails on power-up,
+can't be assembled" to "design closed, scripts reproducible, procurement chain complete".
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ---
 
-## 这是什么
+## 这个仓库有什么
 
-`hardware-product-development` 是一个可被 Agent Skills 兼容运行时直接加载的技能包，覆盖：
-
-- 原理图 / PCB / 布线 / Gerber / BOM / CPL / 钻孔
-- 3D 外壳 / 装配 / 公差 / 螺丝咬合 / 运动链
-- 固件与硬件引脚、配置、上电、掉电、深睡协同
-- 供应链 / 料号 / 库存 / 替代料 / 发布清单
-- 独立评审：严重度、证据账本、反证、报告模板
-
-它不是"一键画板"教程，而是一套**防止自证、防止跨域返工、防止把数字闭环说成成品可用**的工程纪律。
-
-## 为什么需要
-
-七轮返工暴露出的问题，大多不是"不会画 PCB"：
-
-| 失败模式 | 真实表现 |
+| 目录 | 内容 |
 |---|---|
-| 自证型检查 | 自检脚本读旧 JSON、把错误值写死成 PASS |
-| 文档/采购漂移 | CAD 已升级，采购表仍写废版 |
-| 料号≠封装≠实物 | C 编号的阻值/封装与 BOM 标注不符 |
-| 修复过冲 | 孔堵死→改全通（丢咬合）→再改两段孔 |
-| 多变量迭代 | 一轮同时改 5 个器件 + 重布 + 换壳 |
-| 几何检查共用生成假设 | 检查脚本用生成器写死的插入深度/板框/间距 |
-| 口径混用 | "设计完成"被读成"成品可用" |
+| `SKILL.md` + `references/` + `scripts/` + `assets/` | **硬件产品开发 skill**（可被 Agent Skills 运行时直接加载） |
+| `MiniCam/design/` | 最终原理图、PCB、工程文件、BOM、CPL、采购总表 |
+| `MiniCam/fab/` | Gerber 包、钻孔、用于下单的 BOM/CPL |
+| `MiniCam/firmware/` | 完整固件源码、sdkconfig、编译产物 `minicam.bin` |
+| `MiniCam/enclosure/` | V9.2 五个 STL（上下壳 + 三个顶杆）、打印说明、预览图 |
+| `MiniCam/docs/` | 七轮复审/整改报告、复盘、功能论证、下单与实测清单等 20 份文档 |
+| `MiniCam/audit/` | 门禁与发布清单样本 |
 
-这个 skill 把对应的对策固化成阶段门、断言协议和可执行脚本。
+**这不是教程仓库**，而是一套工程纪律 + 一个真实项目的完整工程档案。你可以只读 skill 学方法，
+也可以打开 `MiniCam/` 看这些方法在一个 32 位号、双层板、带 3D 外壳的项目里如何落地。
 
-## 核心方法
+---
 
-```
-需求/ICD ──► design.json / 网表(SSOT) ──► 原理图 ──► PCB ──► 制造包
-                  │                                  │
-                  ├────────► 固件引脚映射 ◄──────────┤
-                  │                                  ▼
-                  └────────► 外壳包络/开口 ◄──── 板框/接口位置
-                                     │
-                                     ▼
-                            发布清单 + 文档/采购表
-```
+## Skill：核心方法
 
-**七条铁律**（全文见 [SKILL.md](SKILL.md)）：
+`hardware-product-development` 覆盖原理图 / PCB / 布线 / Gerber / BOM / CPL / 钻孔、
+3D 外壳 / 装配 / 公差 / 螺丝咬合、固件与硬件协同、供应链、独立评审。
+
+它解决的不是"会不会画 PCB"，而是三类真正的难点：
+
+- **检查会撒谎**：生成者自检，脚本读旧结果、写死期望、只验自己想验的；
+- **跨域强耦合**：一个常量改动波及原理图/PCB/固件/BOM/CPL/外壳/文档多条线；
+- **数字正确 ≠ 实物可用**：ERC/DRC 全绿仍可能插不进、锁不上、开不了机。
+
+### 四根支柱
+
+1. **阶段门**：供应链冻结 → 原理图 → PCB/布线 → 制造包 → 外壳 → 实物验证，不可跳级。
+2. **单一事实源（SSOT）**：网表/引脚/位号/板框只在一处定义，下游全部派生。
+3. **可证伪验证**：现场实测 + 第一性原理期望值 + 坏样本反证，缺一不可。
+4. **口径分离**：设计闭环 / 可打样 / 成品可用分栏，不拿"待实物验证"掩盖数字阶段能确定的缺陷。
+
+### 七条铁律
 
 1. 上游冻结再动下游；接口/板框变更视为重新开阶段。
 2. 每条断言能证伪：现场实测 + 第一性原理 + 坏样本反证。
@@ -60,139 +56,120 @@ An Agent Skill for AI-driven hardware product development: stage gates, single s
 6. 单变量修复 + 停止规则；过冲就回退，不叠补丁。
 7. 设计闭环 ≠ 成品可用；数字能确定的缺陷必须清零。
 
-## 目录结构
+### 复杂度分级（v1.2 新增）
 
-```
-hardware-product-development/
-├── SKILL.md                        # 技能入口：阶段门、铁律、实操流程
-├── references/
-│   ├── staged-workflow.md          # 阶段门、退出条件、回归矩阵
-│   ├── verification-discipline.md  # 证伪三要素、证据等级、自证陷阱
-│   ├── electrical-firmware.md      # MCU/电源/USB/接口/DFT/上电/故障注入
-│   ├── mechanical-enclosure.md     # 真实包络、截面法、公差、螺丝咬合
-│   ├── supply-chain-and-sync.md    # 料号/库存/替代料/成本/版本同步
-│   ├── audit-playbook.md           # 评审角色、严重度、证据账本、模板
-│   └── local-toolchain.md          # 可选执行层：hw 门禁、kicad-happy、ESP-IDF、FreeCAD MCP
-├── scripts/
-│   ├── audit_skeleton.py           # 现场核验骨架（重导 + 公式 + 反证）
-│   ├── stl_section_audit.py        # STL 水密/连通/截面/干涉
-│   └── release_gate.py             # 哈希 + 禁用 token + 位号集合
-├── assets/
-│   ├── audit-report-template.md
-│   ├── fix-report-template.md
-│   └── release-manifest.example.json
-├── install.sh
-├── install.ps1
-├── CHANGELOG.md
-└── LICENSE
-```
+方法来自单板样机，但按复杂度分级扩展，内核不变：
 
-## 安装
+- **L1 单板样机**（如 MiniCam）：直接用全部阶段门。
+- **L2 增强单板**：多电源域、高速接口、>100 位号、BGA、需过 EMC → 加 SI/PI、时序、DFT、RTM。
+- **L3 多板/系统**：多主控、板间接口、并行开发、量产认证 → 前置架构门（接口矩阵）、配置管理、系统集成验证。
+
+详见 [`references/complex-products.md`](references/complex-products.md)。
+
+完整方法见 [`SKILL.md`](SKILL.md)，各域清单见 [`references/`](references/)。
+
+---
+
+## MiniCam 项目：完整实战档案
+
+一个袖珍相机：ESP32-S3（4MB Flash + 2MB PSRAM）+ OV2640 摄像头 + TF 卡 + 锂电供电/充电/保护 +
+3D 打印外壳。目标功能链：一键开机录像 → TF 保存 → 再按关机 → 不录音 → 电池供电/充电。
+
+### 关键设计参数
+
+- **主控**：ESP32-S3-MINI-1-N4R2，Quad PSRAM
+- **摄像头**：OV2640 24P/0.5mm FFC，DVP + SCCB，PWDN=IO41 / RESET=IO42
+- **电源**：TP4057 充电 + TPS63031 升降压（EN=VIN，PS/SYNC=GND，FB=VOUT）
+- **PCB**：双层 1.6mm，5×5cm，32 位号，自动布线（Freerouting）
+- **外壳**：V9.2，SLA，螺柱两段孔（Ø2.3 让位 + Ø1.7 自攻盲孔），三个顶杆
+- **固件**：ESP-IDF 5.3.1，`CONFIG_SPIRAM_MODE_QUAD=y`
+
+### 最终状态与诚实口径
+
+- ERC：0 error；DRC：0 error / 0 未连接；Gerber 现场重导逐字节一致；STL 几何独立复核通过。
+- **设计闭环通过、可进入打样验证**；**成品可用性未验证**（未贴片、未上电、未试装）。
+  只有真正依赖实物的项（摄像头线序到货验货、M2 实际咬合、上电录像充电、SMT 极性件方向）留到打样。
+
+### 七轮迭代脉络（真实案例）
+
+| 轮次 | 主要缺陷 | 收敛动作 |
+|---|---|---|
+| 1 | ERC 23 error / DRC 53 violations；LED 挂 strapping IO45；PSRAM OCT；USB-C 不翻转 | V2 重做：换 N4R2、LED→GPIO48、PSRAM QUAD |
+| 2 | 三组电阻料号与实体不符；固件序号扫描早于 SD 挂载（覆盖录像）；文档旧版 | 官网核实料号、固件移到挂载后、文档全链同步 |
+| 3 | 连接器料号与封装不符；audit 自证；外壳"修一半" | 料号逐项核对、audit_v3→v4、外壳升级 |
+| 4 | 主控电源焊盘偏小；连接器固定脚错配；缺货料；外壳干涉 | 换在库料、固定脚按原厂图改、全板重布 |
+| 5 | 固定脚内缘距误当中心距；螺柱孔堵死；顶杆常压开关；镜头孔被挡；限位零公差 | 中心距 12.6+2.0=14.6 全板重布、两段孔、外壳 V9.1 |
+| 6 | 螺柱孔从"堵"修过头成"全通"，M2 自攻无咬合；采购表仍指废版 | 两段孔（让位 Ø2.3 + 自攻 Ø1.7）、采购链同步、audit_v6 |
+| 7 | **0 项新确定性缺陷** | 设计闭环签字 |
+
+**规律**：前四轮主要暴露电气/供应链问题，后三轮主要暴露机械可装配性问题——两类问题需要完全不同的检查手段。
+
+完整复盘见 [`MiniCam/docs/MiniCam七轮迭代复盘_难点工作量与经验_2026-11-21.md`](MiniCam/docs/)。
+
+### 文档索引（`MiniCam/docs/`）
+
+- `MiniCam七轮迭代复盘_难点工作量与经验_2026-11-21.md` — 难点/工作量/可迁移经验
+- `评审过程_七轮审核总结_2026-11-21.md` — 七轮评审汇总
+- `第二~六轮复审整改报告` — 每轮根因、逐条整改、回归
+- `功能实现论证.md` — 功能链逐项论证
+- `摄像头模组锁定与24P线序核对报告_2026-11-21.md` — 接口锁定
+- `V3改板报告_2026-11-21.md` — 改板决策
+- `最终检查报告_编译与全产物核验.md` — 终检证据
+- `工程结构与环境上手指南.md` — 工程结构与工具链
+- `嘉立创下单执行包_照着点即可_2026-11-21.md` / `下单操作清单.md` — 下单步骤
+- `收货到实测_逐步执行清单_2026-11-21.md` — 首件实测清单
+- `设计答疑与装配验证.md` / `放心手册_自证与科普.md` / `整机成本测算.md` / `交付状态与风险确认.md`
+
+---
+
+## 安装 skill
 
 ### WorkBuddy / Cherry Studio
 
-把整个 `hardware-product-development` 目录放进技能目录：
+把仓库根目录的 `SKILL.md`、`references/`、`scripts/`、`assets/` 放进技能目录：
 
-- Windows：`C:\Users\<你>\.workbuddy\skills\`
-- macOS / Linux：`~/.workbuddy/skills/`
+- Windows：`C:\Users\<你>\.workbuddy\skills\hardware-product-development\`
+- macOS / Linux：`~/.workbuddy/skills/hardware-product-development/`
 
-或直接运行：
-
-```powershell
-# Windows PowerShell
-.\install.ps1
-```
-
-```bash
-# macOS / Linux
-./install.sh
-```
+或直接运行 `install.ps1`（Windows）/ `install.sh`（macOS/Linux）。
 
 ### Claude Code / 其他 Agent Skills 运行时
 
-把目录复制到对应技能目录（如 `~/.claude/skills/` 或项目的 `.claude/skills/`）。运行时读取的是 `SKILL.md`。
+把上述四个部分复制到对应技能目录（如 `~/.claude/skills/hardware-product-development/`）。运行时读取 `SKILL.md`。
 
-## 使用
-
-加载后，用自然语言触发即可：
-
-- "用这个 skill 从零做一个 ESP32 传感器节点，先出阶段计划和接口契约。"
-- "审核这个 KiCad 项目，按 S0–S3 给阻断项，每条附证据和反证。"
-- "检查 BOM/CPL/Gerber/钻孔是否与当前 PCB 一致，生成发布清单。"
-- "用截面法验证外壳螺柱孔：进得去、锁得住、不顶底。"
-- "这个项目能不能打样？按设计闭环/可打样/成品可用三栏给结论。"
+---
 
 ## 可执行门禁
 
-### 1. STL 截面复核
-
 ```bash
-python scripts/stl_section_audit.py enclosure/lower.stl \
-  --overlap enclosure/upper.stl
-```
+# STL 水密/连通/截面/干涉 + 坏样本反证
+python scripts/stl_section_audit.py MiniCam/enclosure/MiniCam_v92_lower.stl \
+  --overlap MiniCam/enclosure/MiniCam_v92_upper.stl
 
-- 水密：非流形边必须为 0
-- 单壳体：顶点连通 BFS
-- 截面探针：在配置区写 `(x, y, z, 期望有料, 标签)`
-- 坏样本反证：同一判据测旧版必须相反
-- 干涉粗查：包围盒交集内网格采样，命中 > 0 需人工复核
-
-### 2. 发布门禁
-
-```bash
+# 发布门禁：哈希 + 禁用 token + 位号集合
 python scripts/release_gate.py release-manifest.json
-```
 
-- 文件 SHA256 与清单一致
-- 当前口径不含禁用版本 token
-- BOM/CPL 位号集合与数量一致
-
-清单模板见 [assets/release-manifest.example.json](assets/release-manifest.example.json)。
-
-### 3. 现场核验骨架
-
-```bash
+# 现场核验骨架（模板，按项目实现各分节）
 python scripts/audit_skeleton.py
 ```
 
-这是模板：按项目实现 `check_erc_drc`、`check_netlist_vs_pcb`、`check_firmware_pinmap`、`check_release_gate` 等分节。三条铁律写在文件头。
+若工作区带 `_aihw` 工程环境，skill 会优先用 `hw doctor/gates/manifest/status/report` 现场跑门禁；
+无工具时回退独立脚本，**工具缺失只降低自动化程度，不降低证据标准**。详见
+[`references/local-toolchain.md`](references/local-toolchain.md)。
 
-### 4. 本地执行层（可选）
-
-如果工作区带 `_aihw` 工程环境，skill 会优先用它把门禁真正跑起来：
-
-```bash
-python _aihw/bin/hw.py doctor                 # 探测工具链
-python _aihw/bin/hw.py new demo --path Projects/demo
-python _aihw/bin/hw.py gates Projects/demo     # ERC/DRC/Gerber/BOM/STL/固件/清单
-python _aihw/bin/hw.py manifest Projects/demo  # SHA256 发布清单
-```
-
-还可调用 kicad-happy 做原理图/PCB/EMC 深度分析；固件构建用 PowerShell 加载 `_aihw/setup/env.ps1`；FreeCAD MCP 用于交互式外壳操作。完整命令、状态含义与假 FAIL 排查见 [references/local-toolchain.md](references/local-toolchain.md)。
-
-没有 `_aihw` 时自动回退到上面的独立脚本，方法不变。
-
-## 七轮返工复盘（匿名化案例）
-
-> 公开版隐去项目名、料号与具体尺寸，保留方法、版本演进与教训。
-
-| 轮次 | 典型缺陷 | 教训 |
-|---|---|---|
-| 1 | PSRAM OCT 配 Quad 模组；LED 挂 strapping 脚；外壳悬空/无固定 | 启动脚与封装先查，结构先想装配 |
-| 2 | 三组电阻料号与封装全错；下单文件指向旧版 | C 编号必须逐字段核对 |
-| 3 | 开关/卡座/电池座三个连接器全错 | 料号 ≠ 封装 ≠ 实物 |
-| 4 | 连接器固定脚按错图纸改封装；电池座缺货 | 原厂图纸的尺寸界线要读对 |
-| 5 | 固定脚中心距误读（内缘距当中心距）；螺柱孔堵死 | 期望值从公式算，不写死 |
-| 6 | 孔从堵死改成全通，丢失自攻咬合 | 按行程分段：让位段 + 咬合段 + 实心孔底 |
-| 7 | 终检通过 | 现场重跑、反证、发布清单、口径分离 |
+---
 
 ## 适用与边界
 
 **适用**：PCB + 固件 + 外壳的一体化硬件产品；设计改版；打样前评审；AI 生成交付物的独立复核。
 
-**不替代**：专业 DFM/DFT 评审、EMC/安规/无线认证、电池运输合规、医疗/车规等功能安全评估。这些仍需相应资质与实测。
+**不替代**：专业 DFM/DFT 评审、EMC/安规/无线认证、电池运输合规、医疗/车规等功能安全评估。
+复杂产品（L2/L3）的 SI 仿真、认证、EMC 实验室结论属于"专业验证"，拿到报告前不得写入"设计闭环"。
 
-**诚实口径**：本 skill 能提高"数字阶段确定性缺陷清零"的概率，但不保证首板一次成功；实物验证仍是独立阶段。
+**诚实口径**：本仓库能提高"数字阶段确定性缺陷清零"的概率，但不保证首板一次成功；
+实物验证仍是独立阶段。MiniCam 至今未贴片、未上电、未试装。
+
+---
 
 ## 贡献
 
@@ -208,4 +185,5 @@ python _aihw/bin/hw.py manifest Projects/demo  # SHA256 发布清单
 
 ## 免责声明
 
-本仓库提供工程方法与检查模板，不构成对任何具体产品安全性、合规性或可制造性的保证。硬件打样与量产请结合原厂 datasheet、板厂/贴片厂工艺能力和必要的专业评审。
+本仓库提供工程方法与一个真实项目的工程档案，不构成对任何具体产品安全性、合规性或可制造性的保证。
+硬件打样与量产请结合原厂 datasheet、板厂/贴片厂工艺能力和必要的专业评审。

@@ -17,7 +17,7 @@
     "enclosure/upper.stl": {"sha256": "<sha256>"},
     "firmware/app.bin": {"sha256": "<sha256>", "version": "V1"}
   },
-  "forbidden_tokens": ["V0.9", "old_path/"],
+  "forbidden_tokens": ["V0.9", "old_path/", "12.6"],
   "exclude_dirs": ["历史报告", "backup"],
   "bom_csv": "fab/BOM.csv",
   "cpl_csv": "fab/CPL.csv",

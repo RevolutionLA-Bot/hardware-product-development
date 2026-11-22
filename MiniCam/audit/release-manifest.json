@@ -1,0 +1,396 @@
+{
+  "project": "MiniCam",
+  "rev": "V9.2",
+  "date": "2026-11-21",
+  "toolchain": {},
+  "files": {
+    "fab/BOM_JLC.csv": {
+      "sha256": "42cf4722caecea7b5692d18df497fea84d2995f01ad09b9537b3feafac73b3eb"
+    },
+    "fab/BOM_JLC_V2.csv": {
+      "sha256": "42cf4722caecea7b5692d18df497fea84d2995f01ad09b9537b3feafac73b3eb"
+    },
+    "fab/CPL_JLC.csv": {
+      "sha256": "4cfb7b0a4c56c5a4cb2636b8ee05478f5cd93f7749f9c5538f7bc1469c07bf2d"
+    },
+    "fab/CPL_raw.csv": {
+      "sha256": "e92e26df4166b57a72cf4ecc7a34fd1a8e7a039c50fc6da42f64c1daccf02c45"
+    },
+    "fab/gerber_v2.log": {
+      "sha256": "f6ee6c235282a259a6fa4b0d110ea84aa5570738996961a9270b59a37b95dec6"
+    },
+    "fab/MiniCam_V2_Gerber.zip": {
+      "sha256": "bd8d3cd86b2ea32ea143dac7f88b2ded9c12502294f5d865f6373f6d58c6dfb0"
+    },
+    "fab/MiniCam_V3_Gerber.zip": {
+      "sha256": "ff547fb3e9eabedb80fd1130cada7d44da20017c6a4c2ccc1a07a1c03f996cdf"
+    },
+    "fab/pos.csv": {
+      "sha256": "f1ea7a1af687de11f98fd9d48fff37aeb69ec95fd23f35d0562fe5d51666c896"
+    },
+    "fab/drill/MiniCam.drl": {
+      "sha256": "5c22c8405e6ef0ff7fe77662bce3c3c4136942225301ffe2d2c5be35fb548891"
+    },
+    "fab/gerber/MiniCam-B_Adhesive.gba": {
+      "sha256": "6d4b026d5334f5539ce80064e03e832778de438371cfd1e75a1394fc7e35f665"
+    },
+    "fab/gerber/MiniCam-B_Courtyard.gbr": {
+      "sha256": "70052411598cb94ef951c9edd1c75c1b7bcebe54b902515c8851446012c4272e"
+    },
+    "fab/gerber/MiniCam-B_Cu.gbl": {
+      "sha256": "f4f07a2799f5ea6c358569ec2b9c31a03a8c1cfd294b71cf707e55b382718bc1"
+    },
+    "fab/gerber/MiniCam-B_Cu.gbr": {
+      "sha256": "22029ba81004e37fedff72979f40cd73e0710026af73418e9417651bce90d0f8"
+    },
+    "fab/gerber/MiniCam-B_Fab.gbr": {
+      "sha256": "ad2e828284c4d869fafc69210b4965c68656af03ca4df4d1ec6d75fe8a0e0bcc"
+    },
+    "fab/gerber/MiniCam-B_Mask.gbr": {
+      "sha256": "901a1d8302b3896f4f4a746bf268731d5713d85851497670b0d43a14378008d1"
+    },
+    "fab/gerber/MiniCam-B_Mask.gbs": {
+      "sha256": "69430d0b0cca5b9767356f8aa9e11dd3c9c9e79155790477ce6902cba2c6766a"
+    },
+    "fab/gerber/MiniCam-B_Paste.gbp": {
+      "sha256": "9b393ead2894a6487d063f7e135388e1ef31e180a2922bf17db15ad73de8f926"
+    },
+    "fab/gerber/MiniCam-B_Paste.gbr": {
+      "sha256": "ef91f1aff2e83ca11e4aec59bad472045e8f89a8dc5aeff1c185d14b02e37a28"
+    },
+    "fab/gerber/MiniCam-B_Silkscreen.gbo": {
+      "sha256": "cc12be801573e7c0d56a7f9c6033f53fb7792eef4b0de3e825a37be3c52669a6"
+    },
+    "fab/gerber/MiniCam-B_Silkscreen.gbr": {
+      "sha256": "de4adb68de89c816566dab6b77383119dd9e682cdad260dca5bce3f04e72729e"
+    },
+    "fab/gerber/MiniCam-Edge_Cuts.gbr": {
+      "sha256": "973d8aa4db626e3a2ad0183e58caf642091b6ea2cadc6dfe40fe240ff1d2a1f5"
+    },
+    "fab/gerber/MiniCam-Edge_Cuts.gm1": {
+      "sha256": "433aa0b104cdb21aa4d8d949d132661d3c7cecb1f2cdd068806a50ca1e8ee1ab"
+    },
+    "fab/gerber/MiniCam-F_Adhesive.gta": {
+      "sha256": "e8e098b9babc25e3a6f8a42e487ed45583da9b52b72fa085f29e2f848f0ab9d6"
+    },
+    "fab/gerber/MiniCam-F_Courtyard.gbr": {
+      "sha256": "2a8bdb4d68d5a3459353dbf5017ca31c06d8f646a68fabd3af8e9050e649c3b4"
+    },
+    "fab/gerber/MiniCam-F_Cu.gbr": {
+      "sha256": "c65439a75c03f6388fc268824be4ea91641e70914741683dd22e1109585960c3"
+    },
+    "fab/gerber/MiniCam-F_Cu.gtl": {
+      "sha256": "30f075e451e4a1f99b87f56b58bf25cd815c777b926a16ccb315f251881e4a69"
+    },
+    "fab/gerber/MiniCam-F_Fab.gbr": {
+      "sha256": "2c89ace56647ba2785c8c8b960e136a179f2cd6ec959bb1985096c0d4a903146"
+    },
+    "fab/gerber/MiniCam-F_Mask.gbr": {
+      "sha256": "62ba9988f2a4d6368a51884d6ff5970ae0b7d2d44d8b3f02d865e6fae5207d7e"
+    },
+    "fab/gerber/MiniCam-F_Mask.gts": {
+      "sha256": "80072f0dcf1487166b3787f86b6e0b0a6cfae6d3a758cee02b012a93fb7db3d9"
+    },
+    "fab/gerber/MiniCam-F_Paste.gbr": {
+      "sha256": "fa7c5dd11831b6e997ca4ec9eb53f7444c726a669455f3e32f757747f25c15a3"
+    },
+    "fab/gerber/MiniCam-F_Paste.gtp": {
+      "sha256": "816a21af4927282cd91fcba94ffda3cdec558eafc51304835569e428c001d89f"
+    },
+    "fab/gerber/MiniCam-F_Silkscreen.gbr": {
+      "sha256": "6f1266701891f49c7cfc114ead9f504f1a98f04e6b89ee5f998f086a71d0fc89"
+    },
+    "fab/gerber/MiniCam-F_Silkscreen.gto": {
+      "sha256": "a0ab69f84807652e381a299c3b8a616bcc116323346ad41f459623c1f5366746"
+    },
+    "fab/gerber/MiniCam-job.gbrjob": {
+      "sha256": "ccf3cc5c272f45e8c34599701392fbc754dbbe3acda28ff76cf6dd44cccb9b4c"
+    },
+    "fab/gerber/MiniCam-Margin.gbr": {
+      "sha256": "70052411598cb94ef951c9edd1c75c1b7bcebe54b902515c8851446012c4272e"
+    },
+    "fab/gerber/MiniCam-User_1.gbr": {
+      "sha256": "70052411598cb94ef951c9edd1c75c1b7bcebe54b902515c8851446012c4272e"
+    },
+    "fab/gerber/MiniCam-User_2.gbr": {
+      "sha256": "70052411598cb94ef951c9edd1c75c1b7bcebe54b902515c8851446012c4272e"
+    },
+    "fab/gerber/MiniCam-User_3.gbr": {
+      "sha256": "70052411598cb94ef951c9edd1c75c1b7bcebe54b902515c8851446012c4272e"
+    },
+    "fab/gerber/MiniCam-User_4.gbr": {
+      "sha256": "70052411598cb94ef951c9edd1c75c1b7bcebe54b902515c8851446012c4272e"
+    },
+    "fab/gerber/MiniCam-User_Comments.gbr": {
+      "sha256": "eb47c221a42e31f5e8a1a5c3d7737f7fe058f613b2c2213eb4e3c9de3bcc1f96"
+    },
+    "fab/gerber/MiniCam-User_Drawings.gbr": {
+      "sha256": "f1331ada4b536047657568f41935345ba09277e9ed9eaadbb2b1e03390f8cbf4"
+    },
+    "fab/gerber/MiniCam-User_Eco1.gbr": {
+      "sha256": "8951b8451209c00ff4b79495d549a7f69b52864b5039c96c29e04b7d50be2b90"
+    },
+    "fab/gerber/MiniCam-User_Eco2.gbr": {
+      "sha256": "16c2675a4eb31bef3b8e39686827f10104a2ef71a609e0941bf44ca5077ed9d1"
+    },
+    "fab/gerber_v2/MiniCam-B_Adhesive.gba": {
+      "sha256": "533b6c6f8dfe893d00e952573b9003810525241e3d489cbe74dc0385fd901742"
+    },
+    "fab/gerber_v2/MiniCam-B_Courtyard.gbr": {
+      "sha256": "35a198ee6427660f5c47d2d57349d2231c644b6c1c292555aa5904d1c05889e0"
+    },
+    "fab/gerber_v2/MiniCam-B_Cu.gbl": {
+      "sha256": "df8ad1de87ce577ed674b2a805e4b2692fae0fa5b9687c835615c22e22081d2e"
+    },
+    "fab/gerber_v2/MiniCam-B_Fab.gbr": {
+      "sha256": "aed4f0d29e58a256efcae071deeabe27cea642d101bab010e675bbd9ea3ebe42"
+    },
+    "fab/gerber_v2/MiniCam-B_Mask.gbs": {
+      "sha256": "a7227c1e4b972c1893fc83474a7f90356c0770edfbeaf76fec6fea744954bafd"
+    },
+    "fab/gerber_v2/MiniCam-B_Paste.gbp": {
+      "sha256": "cf897f685c90e1c1ebe4a66778fc1de0cd57532d274de287f584695d581c4582"
+    },
+    "fab/gerber_v2/MiniCam-B_Silkscreen.gbo": {
+      "sha256": "a4aab8b89ac66acfbf5af46dd273dcdc04782cdb3a0e41893289821b41eaca55"
+    },
+    "fab/gerber_v2/MiniCam-Edge_Cuts.gm1": {
+      "sha256": "11bc301b6940087a3da27b9dae6958325fc0f1645890abf9422726bfe0c83a87"
+    },
+    "fab/gerber_v2/MiniCam-F_Adhesive.gta": {
+      "sha256": "1833a3fe59304fc53e41248555e94dbdaebd8408ba0d4e7d065e62681dbd8bc4"
+    },
+    "fab/gerber_v2/MiniCam-F_Courtyard.gbr": {
+      "sha256": "405c5811a78b527e3ea7fc5656d1c0ad2d1471d604febf39bf59588b7882d09e"
+    },
+    "fab/gerber_v2/MiniCam-F_Cu.gtl": {
+      "sha256": "fe5aff9a036a43932173689f0d1eb4ca4067393d1a256f5420afbcab8a4a487a"
+    },
+    "fab/gerber_v2/MiniCam-F_Fab.gbr": {
+      "sha256": "7b477e838f54bf7bb8141cf58446bd59715d417da83d27194a1c440655314a24"
+    },
+    "fab/gerber_v2/MiniCam-F_Mask.gts": {
+      "sha256": "2c2e60d6efcf43e05ef05bed8e0596224be7ecde42bb602ecec5f92dfc4b6a55"
+    },
+    "fab/gerber_v2/MiniCam-F_Paste.gtp": {
+      "sha256": "bcefe1ee0cdec74ee2996746339a80dcb2542415f41026cec53cd4e973432cda"
+    },
+    "fab/gerber_v2/MiniCam-F_Silkscreen.gto": {
+      "sha256": "159b392ef810260ae524f54acc38bc02890b1055bf2126b71bb1d4c3921fd72b"
+    },
+    "fab/gerber_v2/MiniCam-job.gbrjob": {
+      "sha256": "98d07b798e29d09e8b3de113b979bd7910e6637712e6a609a705dc0832eaf2fe"
+    },
+    "fab/gerber_v2/MiniCam-Margin.gbr": {
+      "sha256": "35a198ee6427660f5c47d2d57349d2231c644b6c1c292555aa5904d1c05889e0"
+    },
+    "fab/gerber_v2/MiniCam-User_1.gbr": {
+      "sha256": "35a198ee6427660f5c47d2d57349d2231c644b6c1c292555aa5904d1c05889e0"
+    },
+    "fab/gerber_v2/MiniCam-User_2.gbr": {
+      "sha256": "35a198ee6427660f5c47d2d57349d2231c644b6c1c292555aa5904d1c05889e0"
+    },
+    "fab/gerber_v2/MiniCam-User_3.gbr": {
+      "sha256": "35a198ee6427660f5c47d2d57349d2231c644b6c1c292555aa5904d1c05889e0"
+    },
+    "fab/gerber_v2/MiniCam-User_4.gbr": {
+      "sha256": "35a198ee6427660f5c47d2d57349d2231c644b6c1c292555aa5904d1c05889e0"
+    },
+    "fab/gerber_v2/MiniCam-User_Comments.gbr": {
+      "sha256": "be4feef5743ec6217b09bd16a4e8ef3085653b1c4480dfb08e5e7de3ba81ce1e"
+    },
+    "fab/gerber_v2/MiniCam-User_Drawings.gbr": {
+      "sha256": "72973ed7b58b21366b9e1d0ae69ad5e63b26ad7c52cb06a79e36de9097b5084c"
+    },
+    "fab/gerber_v2/MiniCam-User_Eco1.gbr": {
+      "sha256": "8d9e2b9da91c7f8a9bb3e3dbe54afb06baa02c834e7fc94a5cc7a8f3fb5832fa"
+    },
+    "fab/gerber_v2/MiniCam-User_Eco2.gbr": {
+      "sha256": "b8b26ed9d3458203c2e12eb0fea4280f5c528d5efb451a597e8b97bfd8ed927f"
+    },
+    "fab/gerber_v2/MiniCam.drl": {
+      "sha256": "fc9210f34d3f7692a25f5bddf067ca668fe57bc7290623cc536b050b910e8ffb"
+    },
+    "fab/gerber_v3/MiniCam-B_Cu.gbr": {
+      "sha256": "2a093ea625b17df6350c22e04d2b6d42775883bb19e9d0539061c10f9426c6a4"
+    },
+    "fab/gerber_v3/MiniCam-B_Mask.gbr": {
+      "sha256": "9f7f8abda625ad9224de041d192c3c00f7605107caa9d4e0cc07c16ed657462b"
+    },
+    "fab/gerber_v3/MiniCam-B_Paste.gbr": {
+      "sha256": "b69984b237073a161b0c11d358d27851aa7593d2cb318583106be6fd48647d5c"
+    },
+    "fab/gerber_v3/MiniCam-B_Silkscreen.gbr": {
+      "sha256": "273741d8718eca00fc9b9c9f8baf20f1f83691cfcfed345b19161048675dd25c"
+    },
+    "fab/gerber_v3/MiniCam-Edge_Cuts.gbr": {
+      "sha256": "a7856b1211f55acb1a6acf43f3013a1dd52114266938a05da191ca270db7bce2"
+    },
+    "fab/gerber_v3/MiniCam-F_Cu.gbr": {
+      "sha256": "4f890d33c182e45ea3b72918e4c7f6323e2bc55cf44bc0b4794c1dd15c112c30"
+    },
+    "fab/gerber_v3/MiniCam-F_Mask.gbr": {
+      "sha256": "968a9f8ead70396e4963a3ca821e24a0b049ebd81ea259e5ee787e6690eca795"
+    },
+    "fab/gerber_v3/MiniCam-F_Paste.gbr": {
+      "sha256": "f3df08fabbeab0b22fa836e42c82c19a5beaac18b8524a764992047d4ae2f988"
+    },
+    "fab/gerber_v3/MiniCam-F_Silkscreen.gbr": {
+      "sha256": "d19481510cc0d8f80fe6896365f2cf3e5afa6cdb79de85637cdd82d62df0ebd7"
+    },
+    "fab/gerber_v3/MiniCam-job.gbrjob": {
+      "sha256": "b8648f282fb96826bf338bbc3abfc1c684d8d1543ca6d5346b62917e2addae84"
+    },
+    "fab/gerber_v3/MiniCam.drl": {
+      "sha256": "a2b15933e92af560e45bd9cac7be79e930de6ff8e3bbd2c09137cee2aef9b98b"
+    },
+    "enclosure/MiniCam_lower.stl": {
+      "sha256": "1bd70135e635ca5e5d4890d2496b3acc5334528db44724dccbf400ba085596b0"
+    },
+    "enclosure/MiniCam_upper.stl": {
+      "sha256": "9810d7fb10fb2ffcc593c2b3301e6d41704a925fe6ca19f8bb3f42b5e7e6ba5c"
+    },
+    "enclosure/MiniCam_v2_lower.stl": {
+      "sha256": "d85d7453cab19c2713d008b6e59b85351fad2eea91e504fc2ab8792ec9b23e57"
+    },
+    "enclosure/MiniCam_v2_lower_v5.stl": {
+      "sha256": "4e88b8daf95df568e310c8b0952a9b66d4c117b2ebe51639fb4d3f9a46abdade"
+    },
+    "enclosure/MiniCam_v2_upper.stl": {
+      "sha256": "d6d6a87b8492048eb66ed9c01a81b9e3c9df54f32fb621757e2bf3a3a10d9880"
+    },
+    "enclosure/MiniCam_v2_upper_v5.stl": {
+      "sha256": "e260944a866e1be717a9b63158b81c79f10f0ee0d50826d1268d8282b7e7c824"
+    },
+    "enclosure/MiniCam_v3_lower.stl": {
+      "sha256": "3bcab8b05cb8ab7735b5eaad46a869323a73a0d27ce65fc4133de1a264af9602"
+    },
+    "enclosure/MiniCam_v3_upper.stl": {
+      "sha256": "b527642ef177330ea4a5894b3a28e37d43009e6fbece471000f2c2930122e151"
+    },
+    "enclosure/MiniCam_v4_lower.stl": {
+      "sha256": "1bd70135e635ca5e5d4890d2496b3acc5334528db44724dccbf400ba085596b0"
+    },
+    "enclosure/MiniCam_v4_upper.stl": {
+      "sha256": "9810d7fb10fb2ffcc593c2b3301e6d41704a925fe6ca19f8bb3f42b5e7e6ba5c"
+    },
+    "enclosure/MiniCam_v5_plunger1.stl": {
+      "sha256": "a3a1aa2d1e49be759b9c4b37342aa4c4f9839fa1c116c712534a25cea408a9ae"
+    },
+    "enclosure/MiniCam_v5_plunger2.stl": {
+      "sha256": "2f811f8adc100dc06e23844e51b3d545dfd199ebdbec6369699708cb236961c8"
+    },
+    "enclosure/MiniCam_v5_plunger3.stl": {
+      "sha256": "888ebf9b40d0501ff2df457cf9a95a81143c10ff04a88d0a1a352872a3beb22e"
+    },
+    "enclosure/MiniCam_v6_lower.stl": {
+      "sha256": "4e88b8daf95df568e310c8b0952a9b66d4c117b2ebe51639fb4d3f9a46abdade"
+    },
+    "enclosure/MiniCam_v6_plunger1.stl": {
+      "sha256": "f1782ca779cd382e9d199fb6c6b729cea1cf23119d47da6cb080351589538804"
+    },
+    "enclosure/MiniCam_v6_plunger2.stl": {
+      "sha256": "a0ff272641b2d686869927e17c74f52a46c71338a9826e37336482d0cd6071af"
+    },
+    "enclosure/MiniCam_v6_plunger3.stl": {
+      "sha256": "2696d6860845c8e540da50b1f26a1c507ec6340f29409361a594cc7821f735f0"
+    },
+    "enclosure/MiniCam_v6_upper.stl": {
+      "sha256": "e260944a866e1be717a9b63158b81c79f10f0ee0d50826d1268d8282b7e7c824"
+    },
+    "enclosure/MiniCam_v7_lower.stl": {
+      "sha256": "058bffed108bf1dbb5e75ba07ecbb03d06d7b6e5ce9aef01006971c35e13cb20"
+    },
+    "enclosure/MiniCam_v7_plunger1.stl": {
+      "sha256": "d53781f8ae93878f17fe5539f87b93c0fc5db835bbcc41a836efb76dc9be5a26"
+    },
+    "enclosure/MiniCam_v7_plunger2.stl": {
+      "sha256": "1ddb2c5bc10ebe56f593432fbc871c34d24a4a3edec664db6694058ab8fdbd9f"
+    },
+    "enclosure/MiniCam_v7_plunger3.stl": {
+      "sha256": "0bddb84512c228bcf056ac337705ea55ab771565a7c3d5df1613786dc54db9b2"
+    },
+    "enclosure/MiniCam_v7_upper.stl": {
+      "sha256": "5d41e6f51634df845f864e09f7147743a371a544cd45c4784fdef402f6285efd"
+    },
+    "enclosure/MiniCam_v8_lower.stl": {
+      "sha256": "058bffed108bf1dbb5e75ba07ecbb03d06d7b6e5ce9aef01006971c35e13cb20"
+    },
+    "enclosure/MiniCam_v8_plunger1.stl": {
+      "sha256": "d53781f8ae93878f17fe5539f87b93c0fc5db835bbcc41a836efb76dc9be5a26"
+    },
+    "enclosure/MiniCam_v8_plunger2.stl": {
+      "sha256": "1ddb2c5bc10ebe56f593432fbc871c34d24a4a3edec664db6694058ab8fdbd9f"
+    },
+    "enclosure/MiniCam_v8_plunger3.stl": {
+      "sha256": "0bddb84512c228bcf056ac337705ea55ab771565a7c3d5df1613786dc54db9b2"
+    },
+    "enclosure/MiniCam_v8_upper.stl": {
+      "sha256": "5d41e6f51634df845f864e09f7147743a371a544cd45c4784fdef402f6285efd"
+    },
+    "enclosure/MiniCam_v91_lower.stl": {
+      "sha256": "5b8459763d1295257cb4ee282895dff0ca662c7f30150cf2affde0a7929c4267"
+    },
+    "enclosure/MiniCam_v91_plunger1.stl": {
+      "sha256": "47f6ac61473b89f4b268d2b3a5cdac399ff2a8621e92f56dae9133ac4151ae7c"
+    },
+    "enclosure/MiniCam_v91_plunger2.stl": {
+      "sha256": "a737e43786a3780618d8ddecb7802508126128976ad052780cb24cb0faf45841"
+    },
+    "enclosure/MiniCam_v91_plunger3.stl": {
+      "sha256": "d33b7983400cf9c80926d73d3188882bcbcc060a9d987c6a22be6e13c5d19633"
+    },
+    "enclosure/MiniCam_v91_upper.stl": {
+      "sha256": "7bffb1c74c34855c6ed5d7c1cdc8659262f2f3ea111ee1bce9c2286220bfe25e"
+    },
+    "enclosure/MiniCam_v92_lower.stl": {
+      "sha256": "96b21e1878ad0aee4ceb2c8730d21efbff88e23b2983726d01a5461317be6742"
+    },
+    "enclosure/MiniCam_v92_plunger1.stl": {
+      "sha256": "47f6ac61473b89f4b268d2b3a5cdac399ff2a8621e92f56dae9133ac4151ae7c"
+    },
+    "enclosure/MiniCam_v92_plunger2.stl": {
+      "sha256": "a737e43786a3780618d8ddecb7802508126128976ad052780cb24cb0faf45841"
+    },
+    "enclosure/MiniCam_v92_plunger3.stl": {
+      "sha256": "d33b7983400cf9c80926d73d3188882bcbcc060a9d987c6a22be6e13c5d19633"
+    },
+    "enclosure/MiniCam_v92_upper.stl": {
+      "sha256": "7bffb1c74c34855c6ed5d7c1cdc8659262f2f3ea111ee1bce9c2286220bfe25e"
+    },
+    "enclosure/MiniCam_v9_lower.stl": {
+      "sha256": "d002234cfc6176fe9b52a47070514191b1842f26e81a2f9159ff43196cb8bbfc"
+    },
+    "enclosure/MiniCam_v9_plunger1.stl": {
+      "sha256": "081b96ff8a1a54818a20e6c34064452dab2a7e97148ecd6fd0632036202b09fc"
+    },
+    "enclosure/MiniCam_v9_plunger2.stl": {
+      "sha256": "c2bc0fbdb0c7d25b069bcb3b8d97da1ae588422560759f5155854b2db3344443"
+    },
+    "enclosure/MiniCam_v9_plunger3.stl": {
+      "sha256": "7f955a5ad6c8a59db24876fa9efe40280d71a3e6c1fff5745af5004d273f8f55"
+    },
+    "enclosure/MiniCam_v9_upper.stl": {
+      "sha256": "6d03ed1b9ce43d43dbb611337e52c63436478929f2559c748d25be9b9d2e2e1f"
+    },
+    "firmware/build/minicam.bin": {
+      "sha256": "16b2e74de869222876b7272375e9aceb588ddf6d32a2e17e6a3479cb900963b0"
+    },
+    "firmware/build/minicam.elf": {
+      "sha256": "72e00612f1a76801e44161c0cc36cec312e5dc9ab1fd361aefacb142af924fbc"
+    },
+    "firmware/sdkconfig.defaults": {
+      "sha256": "c518dcb461f51d61a9e4c3f0574efdf5158462a1dfb621dae0536a95cd7f771d"
+    },
+    "firmware/managed_components/espressif__esp_jpeg/test_apps/sdkconfig.defaults": {
+      "sha256": "72dc2709c93e15896a2b0aad17d5881656305eb65b7e7afa3cfc12425bbb5314"
+    },
+    "firmware/managed_components/espressif__esp32-camera/examples/camera_example/sdkconfig.defaults": {
+      "sha256": "f089f31083c576da0588a841402acd7e8b430dd06393e99cc64abc33b3f3ec1b"
+    }
+  },
+  "bom_csv": "fab/BOM_JLC_V2.csv",
+  "cpl_csv": "fab/CPL_JLC.csv",
+  "refs": 32,
+  "forbidden_tokens": []
+}

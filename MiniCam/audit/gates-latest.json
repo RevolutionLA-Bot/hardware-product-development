@@ -1,0 +1,76 @@
+{
+  "project": "C:\\Users\\LA-GPT\\Desktop\\HardWare\\Projects\\MiniCam",
+  "time": "2026-11-21 22:21:02",
+  "records": [
+    {
+      "name": "ERC",
+      "status": "PASS",
+      "detail": "0 error / 276 warning  (0.7s)"
+    },
+    {
+      "name": "DRC",
+      "status": "PASS",
+      "detail": "0 error / 0 warning / 0 unconnected / 0 footprint error  (1.2s)"
+    },
+    {
+      "name": "Gerber/钻孔一致性",
+      "status": "PASS",
+      "detail": "MiniCam_V3_Gerber.zip vs 现场导出：缺失=[] 内容差异=[]"
+    },
+    {
+      "name": "钻孔数",
+      "status": "PASS",
+      "detail": "交付包 66 / 现场 66"
+    },
+    {
+      "name": "BOM/CPL 位号",
+      "status": "PASS",
+      "detail": "BOM=32 CPL=32 仅BOM=[] 仅CPL=[]"
+    },
+    {
+      "name": "STL:MiniCam_v92_lower.stl",
+      "status": "PASS",
+      "detail": "4536 facets, 非流形边=0, 连通=2258/2258, bbox=58.0x58.0x22.0"
+    },
+    {
+      "name": "STL:MiniCam_v92_upper.stl",
+      "status": "PASS",
+      "detail": "5766 facets, 非流形边=0, 连通=2865/2865, bbox=58.0x61.4x21.5"
+    },
+    {
+      "name": "STL:MiniCam_v92_plunger1.stl",
+      "status": "PASS",
+      "detail": "404 facets, 非流形边=0, 连通=204/204, bbox=4.2x4.2x20.3"
+    },
+    {
+      "name": "STL:MiniCam_v92_plunger2.stl",
+      "status": "PASS",
+      "detail": "404 facets, 非流形边=0, 连通=204/204, bbox=4.2x4.2x20.3"
+    },
+    {
+      "name": "STL:MiniCam_v92_plunger3.stl",
+      "status": "PASS",
+      "detail": "404 facets, 非流形边=0, 连通=204/204, bbox=4.2x4.2x20.3"
+    },
+    {
+      "name": "上下壳干涉采样",
+      "status": "PASS",
+      "detail": "命中 0/6728"
+    },
+    {
+      "name": "固件",
+      "status": "PASS",
+      "detail": "minicam.bin 463872 bytes 16b2e74de869"
+    },
+    {
+      "name": "固件配置一致性",
+      "status": "PASS",
+      "detail": "SPIRAM/Flash 配置一致（2 项）"
+    },
+    {
+      "name": "发布清单",
+      "status": "PASS",
+      "detail": "发布门禁 135/135 PASS"
+    }
+  ]
+}

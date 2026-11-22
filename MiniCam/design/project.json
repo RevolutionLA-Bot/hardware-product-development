@@ -1,0 +1,63 @@
+{
+  "name": "MiniCam",
+  "rev": "V9.2",
+  "stage": 5,
+  "description": "袖珍相机：ESP32-S3 + OV2640 + TF + 锂电",
+  "design": {
+    "schematic": "MiniCam.kicad_sch",
+    "pcb": "MiniCam.kicad_pcb"
+  },
+  "requirements": [
+    {
+      "id": "R1",
+      "priority": "P0",
+      "text": "一键录像并保存到 TF 卡",
+      "implementation": "firmware + SD",
+      "verification": "首件实测",
+      "status": "open"
+    },
+    {
+      "id": "R2",
+      "priority": "P0",
+      "text": "按键开关机",
+      "implementation": "firmware + SW",
+      "verification": "首件实测",
+      "status": "open"
+    },
+    {
+      "id": "R3",
+      "priority": "P0",
+      "text": "电池供电与 USB 充电",
+      "implementation": "TP4057 + TPS63031",
+      "verification": "首件实测",
+      "status": "open"
+    },
+    {
+      "id": "R4",
+      "priority": "P0",
+      "text": "外壳可装配，M2 自攻锁紧",
+      "implementation": "V9.2 STL",
+      "verification": "空壳试装",
+      "status": "open"
+    }
+  ],
+  "non_goals": [
+    "无线连接",
+    "麦克风录音",
+    "电量显示"
+  ],
+  "release": {
+    "gerber_zip": "fab/MiniCam_V3_Gerber.zip",
+    "bom_csv": "fab/BOM_JLC_V2.csv",
+    "cpl_csv": "fab/CPL_JLC.csv",
+    "enclosure": [
+      "enclosure/MiniCam_v92_lower.stl",
+      "enclosure/MiniCam_v92_upper.stl",
+      "enclosure/MiniCam_v92_plunger1.stl",
+      "enclosure/MiniCam_v92_plunger2.stl",
+      "enclosure/MiniCam_v92_plunger3.stl"
+    ],
+    "firmware": "firmware/build/minicam.bin",
+    "forbidden_tokens": []
+  }
+}

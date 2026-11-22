@@ -17,6 +17,8 @@ agent_created: true
 
 本 skill 的所有规则都围绕这三点。
 
+**适用复杂度**：内核来自单板样机（L1），但跨等级成立。产品变复杂（多电源域/高速信号/多板/多主控/量产认证）时，按 `references/complex-products.md` 的复杂度分级（L1/L2/L3）渐进升级——内核不变，只在阶段门上挂接架构门、接口矩阵、需求追踪、SI/PI、并行开发与合规等新战场。对简单产品不加负担，对复杂产品不放过新维度。
+
 ## 核心模型：单一事实源 + 三条核心判断
 
 ```
@@ -40,6 +42,7 @@ agent_created: true
 - 需要 ERC/DRC、布线、Gerber/BOM/CPL、3D 打印外壳、固件闭环交付。
 - **审核/复审**一个硬件项目是否真的没有缺陷，而不是听它自报 PASS。
 - 用户说"不确定就继续改""不要拿待验证掩盖缺陷""你作为审核方找问题"时。
+- 产品复杂度升级（多板/多主控/高速信号/多电源域/并行开发/量产认证）时，先读 `references/complex-products.md` 判定 L1/L2/L3，再按等级套用本文阶段门。
 
 ## 阶段门（不可跳级）
 
@@ -55,6 +58,15 @@ agent_created: true
 | 5 实物验证 | 首件 + 试装 + 测试记录 | 数字阶段无法完成，单列为未消解风险，不承诺一次成功 |
 
 详细清单与案例见 `references/staged-workflow.md`。
+
+### 复杂度分级（开工先判级）
+上表针对 **L1 单板样机**。产品更复杂时先分级，再决定要挂接哪些新战场：
+
+- **L1**：单主控、≤~50 位号、2 层、简单电源、无高速、不做认证 → 本表直接用。
+- **L2**：多电源域/上电时序、高速接口（USB/MIPI/DDR/以太网）、>~100 位号、BGA、外协贴片、需过 EMC/安规 → 增加 SI/PI、时序、DFT、RTM、合规预扫。
+- **L3**：多板/多主控、板间接口、并行开发、量产认证 → 前置**架构门**（系统框图 + 接口矩阵 + 依赖），加 RTM、配置管理、系统集成验证。
+
+**内核不变**（阶段门/SSOT/证伪/口径分离/独立评审），复杂度越高越要守；升级的是"新增检查维度"和"分层自动化"，不是放宽判据。完整升级表、复杂产品失败模式、"从头做复杂产品该前置什么"见 `references/complex-products.md`。
 
 ## 七个高频失败模式（看到就提高警惕）
 
@@ -167,7 +179,8 @@ python _aihw/bin/hw.py doctor
 - `references/mechanical-enclosure.md` — 真实包络、截面法、行程分段、螺柱/顶杆/限位。
 - `references/supply-chain-and-sync.md` — 供应链核对、MPN/库存/替代料、三线版本同步、案例库。
 - `references/audit-playbook.md` — 评审角色、严重度、证据账本、报告模板、停止规则、命令附录。
-- `references/local-toolchain.md` — 本地执行层：hw doctor/new/gates/manifest、kicad-happy 深度分析、ESP-IDF 构建、FreeCAD MCP、假 FAIL 排查。
+- `references/local-toolchain.md` — 本地执行层：hw doctor/new/gates/manifest/status/report、kicad-happy 深度分析、ESP-IDF 构建、FreeCAD MCP、假 FAIL 排查。
+- `references/complex-products.md` — 复杂产品升级：L1/L2/L3 分级、架构门与接口矩阵、RTM、分层自动化验证、SI/PI、并行开发、合规量产、从头做复杂产品的前置动作清单。
 - `scripts/audit_skeleton.py` — 现场核验骨架（现场重导 + 公式断言 + 反证）。
 - `scripts/stl_section_audit.py` — STL 水密/连通/截面/包络/干涉模板。
 - `scripts/release_gate.py` — 发布门禁：文件哈希、禁用版本 token、BOM/CPL 位号集合（PCB 位号由审计脚本另行核对）。
