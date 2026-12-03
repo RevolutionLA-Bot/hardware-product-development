@@ -1,5 +1,7 @@
 # 硬件产品开发方法论 + MiniCam 完整实战项目
 
+> 同步维护于 [GitCode](https://gitcode.com/LLLAAAAA/hardware-product-development) 与 [GitHub](https://github.com/RevolutionLA-Bot/hardware-product-development) · Also maintained on [GitCode](https://gitcode.com/LLLAAAAA/hardware-product-development) and [GitHub](https://github.com/RevolutionLA-Bot/hardware-product-development) — both stay in sync.
+
 > 一套让 AI Agent 把硬件项目从"看起来对"收敛到"可打样"的阶段门与验证纪律，
 > 外加一个从零设计、历经 **7 轮独立评审** 的真实口袋相机项目 **全部正式交付物**。
 
