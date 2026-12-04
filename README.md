@@ -11,6 +11,9 @@ can't be assembled" to "design closed, scripts reproducible, procurement chain c
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
+<img src="MiniCam/enclosure/enclosure_preview_v92.png" alt="MiniCam 口袋相机外壳预览" width="360" align="right" />
+
+
 ---
 
 ## 这个仓库有什么
@@ -180,6 +183,14 @@ python scripts/audit_skeleton.py
 1. 现场实测，不读历史结果；
 2. 期望值来自 datasheet/公式，不写死结论；
 3. 配一个坏样本反证。
+
+## 找得到我 / Find me
+
+刘昂（RevolutionLA）—— 做本地优先的 AI 工具、开源硬件和昇腾部署。这个项目在 [GitHub](https://github.com/RevolutionLA-Bot/hardware-product-development) 与 [GitCode](https://gitcode.com/LLLAAAAA/hardware-product-development) 同步维护。
+
+[GitHub 主页](https://github.com/RevolutionLA-Bot) · [GitCode 主页](https://gitcode.com/LLLAAAAA) · [个人站](https://revolutionla-bot.github.io/) · 公众号《理工男的内心骄傲》
+
+有问题请开 Issue；想聊聊合作，欢迎邮件 [liuang0307@foxmail.com](mailto:liuang0307@foxmail.com)。
 
 ## 许可证
 
