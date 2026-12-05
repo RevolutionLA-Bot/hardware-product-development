@@ -21,6 +21,7 @@ can't be assembled" to "design closed, scripts reproducible, procurement chain c
 | 目录 | 内容 |
 |---|---|
 | `SKILL.md` + `references/` + `scripts/` + `assets/` | **硬件产品开发 skill**（可被 Agent Skills 运行时直接加载） |
+| `hardware-copilot/` | **对话式全流程 skill**：从需求访谈、选型、下单到固件和验收，带零基础用户逐步做决定；含嘉立创下单手册和踩坑清单 |
 | `MiniCam/design/` | 最终原理图、PCB、工程文件、BOM、CPL、采购总表 |
 | `MiniCam/fab/` | Gerber 包、钻孔、用于下单的 BOM/CPL |
 | `MiniCam/firmware/` | 完整固件源码、sdkconfig、编译产物 `minicam.bin` |
@@ -76,6 +77,10 @@ can't be assembled" to "design closed, scripts reproducible, procurement chain c
 > **v1.3 新增** [`references/jlc-ordering.md`](references/jlc-ordering.md)：把"设计闭环"变成真实订单的一步——嘉立创下单实战。
 > AI 可以把 PCB、SMT、3D 打印的订单做到付款前（付款由用户完成）；文中给出下单前门禁、每个选项选什么、
 > 卡住时的兜底顺序，以及第二个真实项目 **spy-cam** 的下单复盘（6 天里踩过的坑及代价）。
+
+**两套 skill 怎么配合**（v1.3.1 起同仓库分发）：根目录的 `hardware-product-development` 管验证纪律——阶段门、能证伪的检查、交付口径；
+`hardware-copilot/` 管流程和体验——怎么和用户对话、每一步给什么选项、怎么把订单做到付款前。两个一起装、一起用。
+`hardware-copilot` 的自动化部分默认配合 KiCad、krt、FreeCAD 工具链（见其 `SKILL.md` 开头的环境说明），没有这些工具时流程和检查清单仍然适用。
 
 ---
 
@@ -135,16 +140,16 @@ can't be assembled" to "design closed, scripts reproducible, procurement chain c
 
 ### WorkBuddy / Cherry Studio
 
-把仓库根目录的 `SKILL.md`、`references/`、`scripts/`、`assets/` 放进技能目录：
+把仓库根目录的 `SKILL.md`、`references/`、`scripts/`、`assets/` 放进技能目录，再把 `hardware-copilot/` 整个目录放进技能目录：
 
-- Windows：`C:\Users\<你>\.workbuddy\skills\hardware-product-development\`
-- macOS / Linux：`~/.workbuddy/skills/hardware-product-development/`
+- Windows：`C:\Users\<你>\.workbuddy\skills\hardware-product-development\` 和 `…\skills\hardware-copilot\`
+- macOS / Linux：`~/.workbuddy/skills/hardware-product-development/` 和 `~/.workbuddy/skills/hardware-copilot/`
 
-或直接运行 `install.ps1`（Windows）/ `install.sh`（macOS/Linux）。
+或直接运行 `install.ps1`（Windows，可加 `-Target <技能目录>`）/ `install.sh`（macOS/Linux，可把技能目录作为第一个参数），两个 skill 会一起安装。
 
 ### Claude Code / 其他 Agent Skills 运行时
 
-把上述四个部分复制到对应技能目录（如 `~/.claude/skills/hardware-product-development/`）。运行时读取 `SKILL.md`。
+把上述部分复制到对应技能目录（如 `~/.claude/skills/hardware-product-development/` 和 `~/.claude/skills/hardware-copilot/`）。运行时读取各自的 `SKILL.md`。
 
 ---
 

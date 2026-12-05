@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.3.1 — 2026-12-05
+
+两套 skill 合并到同一个仓库分发。
+
+- 新增 `hardware-copilot/`：对话式全流程 skill（需求访谈 → 选型 → 下单 → 固件 → 验收），来自本机工作区，含嘉立创下单手册 `references/8-ordering.md` 和踩坑清单 `references/pitfalls.md`。
+- `install.ps1` / `install.sh` 现在一次安装两个 skill；`hardware-copilot/` 不存在时自动跳过。
+- README 增加"两套 skill 怎么配合"：根目录 skill 管验证纪律，`hardware-copilot` 管流程和体验。
+
 ## v1.3.0 — 2026-12-05
 
 补上"设计闭环 → 真实订单"之间缺失的一步：下单。
