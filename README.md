@@ -73,6 +73,10 @@ can't be assembled" to "design closed, scripts reproducible, procurement chain c
 
 完整方法见 [`SKILL.md`](SKILL.md)，各域清单见 [`references/`](references/)。
 
+> **v1.3 新增** [`references/jlc-ordering.md`](references/jlc-ordering.md)：把"设计闭环"变成真实订单的一步——嘉立创下单实战。
+> AI 可以把 PCB、SMT、3D 打印的订单做到付款前（付款由用户完成）；文中给出下单前门禁、每个选项选什么、
+> 卡住时的兜底顺序，以及第二个真实项目 **spy-cam** 的下单复盘（6 天里踩过的坑及代价）。
+
 ---
 
 ## MiniCam 项目：完整实战档案

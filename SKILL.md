@@ -120,6 +120,14 @@ agent_created: true
 - 生成 `release-manifest.json`（版本、文件 SHA256、BOM rev、日期）；全工程 grep 旧版本号，确认无当前口径残留。
 - 可用 `scripts/release_gate.py` 做哈希 + 禁用 token + 位号集合检查。
 
+### 3.5 下单（嘉立创）：AI 代操作到付款前
+
+- 制造包通过门禁后，由 AI 在嘉立创下单助手里下 PCB 订单，并在同一单里接着下 SMT；付款、验证码由用户完成。
+- 下单前再过一遍板厂规则：Gerber 用 KiCad 标准文件名（`--no-protel-ext`）、铺铜数据已在文件里、钻孔 ≥ 0.3 mm、收货地址是最新的（PCB/SMT/3D 打印三个系统分别确认）。
+- KiCad 等外部工具设计的板子，SMT 的极性选择选"工程师依据丝印确认方向"（¥10）；嘉立创 EDA 设计的可选免费修正。
+- 制造文件就绪的当天把 PCB 与 SMT 连续下完；被重下取代的旧订单要取消。
+- 下单成功只说明进入打样，成品可用性仍归阶段 5。步骤、选项与故障兜底见 `references/jlc-ordering.md`。
+
 ### 4. 外壳：真实件 + 截面 + 运动链
 - 真插头、真卡、真螺杆、真镜头、真电池、真按键；不用理想占位盒。
 - 螺柱孔按行程分段：让位段大孔、咬合段小孔、孔底实心；同时验"进得去"和"锁得住"。
@@ -181,6 +189,7 @@ python _aihw/bin/hw.py doctor
 - `references/audit-playbook.md` — 评审角色、严重度、证据账本、报告模板、停止规则、命令附录。
 - `references/local-toolchain.md` — 本地执行层：hw doctor/new/gates/manifest/status/report、kicad-happy 深度分析、ESP-IDF 构建、FreeCAD MCP、假 FAIL 排查。
 - `references/complex-products.md` — 复杂产品升级：L1/L2/L3 分级、架构门与接口矩阵、RTM、分层自动化验证、SI/PI、并行开发、合规量产、从头做复杂产品的前置动作清单。
+- `references/jlc-ordering.md` — 嘉立创下单实战（AI 代操作到付款前）：下单前门禁、PCB/SMT/3D 打印各选项、故障兜底、配件采购，以及 spy-cam 项目的真实下单复盘。
 - `scripts/audit_skeleton.py` — 现场核验骨架（现场重导 + 公式断言 + 反证）。
 - `scripts/stl_section_audit.py` — STL 水密/连通/截面/包络/干涉模板。
 - `scripts/release_gate.py` — 发布门禁：文件哈希、禁用版本 token、BOM/CPL 位号集合（PCB 位号由审计脚本另行核对）。
