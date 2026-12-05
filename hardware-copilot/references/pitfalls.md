@@ -17,6 +17,7 @@
 - **抓官方封装最可靠的来源**（spy-cam 2026-12-05）：嘉立创 EDA 元件 API `https://easyeda.com/api/products/<C编号>/components?version=6.5.42`，返回的 `packageDetail.dataStr.shape` 里 `PAD~...` 行就是贴片机用的焊盘（单位 0.254mm，坐标可换算）。照它画 KiCad 封装就能和贴片库一致；不要凭产品照片或“尺寸接近”手画。
 - **krt 会自动把线/孔降到板子的最小值**（spy-cam 2026-12-05）：自动布线前把项目 `board.design_settings.rules` 的 `min_via_drill`、`min_via_diameter`、`min_track_width` 设成板厂下限（嘉立创免费：钻 0.3 / 孔盘 0.6 / 线 0.09），否则它会用 0.2 过孔，导出钻孔才暴露。布线后一定查钻孔文件里的刀具表。
 - **模组 EN 脚悬空**（spy-cam 2026-12-05 下单后复查发现，取消订单改板）→ ESP32-S3-WROOM-1 数据手册写明 EN 不能悬空，推荐 10k 上拉 + 1µF 到地形成上电延时；原理图漏画时 ERC 也不报 → 每次用模组先看数据手册的"引脚说明"和"外围电路"两节，EN、复位、启动脚逐个确认。
+- **封装库策略：别全量导入嘉立创库，用"项目小库 + easyeda2kicad"**（2026-12-05 本机安装实测：easyeda2kicad 1.0.1，`python -m easyeda2kicad --lcsc_id C25804 --full --output libs/` 可生成 `.kicad_sym` + `.pretty/*.kicad_mod` + `.3dshapes/*.step|.wrl`，料号写进字段）→ 嘉立创没有整库 KiCad 包，全目录百万级，全量转换体积大、各家 0° 方向与焊盘约定不同、质量参差，会把方向问题放大；正确做法是"用到哪个料就转哪个"，`libs/` 放进项目并登记封装库，转换后核对 0° 方向与焊盘尺寸。ERC 报"在库中找不到封装"只是链接警告（自建封装没登记或名字不符），不影响已画进板子的数据。
 - **USB-C 不供电** → CC1/CC2 没加 5.1kΩ 下拉，电脑认为是音频附件不给电 → 两个 CC 脚各 5.1kΩ 到地。
 - **I2C 不通** → 没上拉，或地址错，或 SDA/SCL 接反 → 4.7kΩ 上拉到 3.3V，I2C 扫描确认地址。
 - **LDO 发热** → 5V→3.3V 压差 1.7V × 电流，100mA 时 0.17W，SOT-23 会烫 → 电流 > 150mA 换 DC-DC 或 SOT-89 封装。
