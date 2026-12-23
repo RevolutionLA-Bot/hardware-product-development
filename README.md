@@ -196,7 +196,7 @@ python scripts/audit_skeleton.py
 | `env/README.md` | 分步安装（运行时 / 嘉立创EDA / KiCad + FreeCAD 便携版 / `_aihw` / ESP-IDF / skills）、每步验证命令、已知坑 |
 | `env/machine-baseline.md` | 一台真实机器的实测基线（版本、路径、验证命令），带日期，仅作参考 |
 | `env/verify-env.sh` · `env/verify-env.ps1` | 只读体检：打印版本与关键路径，不安装、不启动、不关闭任何程序 |
-| `skills/` | 随仓库分发的 `lceda-pro`（嘉立创EDA CLI 流程层）+ 官方 `easyeda-cli` 的固定版本安装说明 |
+| `skills/` | 随仓库分发的 `lceda-pro`（嘉立创EDA CLI 流程层）、官方 `easyeda-cli` 的固定版本安装说明、kicad-happy 11 个 skill 的快照（MIT，含上游 LICENSE） |
 | `docs/workspace/` | 工作区规约（工具链登记、EDA 政策、六条硬规则）、标准流程、导师指南 |
 | `docs/toolchain/` | 工具链安装清单、`_aihw` 部署报告与体检报告 |
 | `aihw/` | `_aihw` 的文本部分（`hw.py`、环境脚本、知识库、MCP 模板、项目脚手架），新机器可从仓库重建 |

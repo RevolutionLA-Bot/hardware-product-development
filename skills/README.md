@@ -54,18 +54,28 @@ bash ~/.qoder-cn/skills/easyeda-cli/scripts/detect-easyeda-cli.sh --text
 | `spice-model-skill` | 数据手册 → ngspice 模型并验证 |
 | `extension-dev-skill` / `extension-dev-mcp-tools` | 让 Agent 开发/调试嘉立创EDA 扩展 |
 
-## 3. 来源未标注（只能从旧机器拷贝）
+## 3. 来自 kicad-happy 的 11 个 skill（来源已查清）
 
-本机 `~/.qoder-cn/skills` 里这 11 个 skill 的 frontmatter **只有 `name`，没有 license / author / source**：
+这 11 个 skill 的 frontmatter 只有 `name`，但来源已核实：它们是 **kicad-happy** 的 `skills/` 目录。
 
-`bom`、`lcsc`、`jlcpcb`、`pcbway`、`digikey`、`mouser`、`element14`、`datasheets`、`kicad`、`spice`、`emc`
+- 上游：<https://github.com/aklofas/kicad-happy>（MIT，Copyright (c) 2025 Andrew Klofas）
+- 本机快照：`_aihw/vendor/kicad-happy` 的 clone，commit `6b9767e`（CHANGELOG v3.0.2）；与上游逐文件一致（忽略 `__pycache__`），**没有本地修改**
+- 本仓库已放一份快照：`skills/kicad-happy/`（含上游 `LICENSE`），供连不上 GitHub 的机器使用
 
-处理方式：
+安装（上游可达时优先用上游，能拿到更新）：
 
-- **不要**在确认来源与许可前放进公开仓库。
-- 新机器直接从旧机器拷贝整个 skills 目录（或拷这 11 个子目录），再用 `install.sh` 装本仓库的三个。
-- 想长期可复现，就把它们的来源查清并记到本文件（或各自仓库的 README），之后改成按来源安装。
-- `spice` 需要本机装一个仿真器（`ngspice` / `ltspice` / `xyce`），本机目前都没装；`kicad` / `spice` / `emc` 读的是 KiCad 文件，对 `.eprj3` 工程不直接适用。
+```bash
+git clone https://github.com/aklofas/kicad-happy.git
+git -C kicad-happy checkout 6b9767e        # 与本仓库快照一致
+# 动手前先读 kicad-happy/install-guidance.md —— 它明确写给 AI agent，含各平台坑
+cp -R kicad-happy/skills/{bom,datasheets,digikey,element14,emc,jlcpcb,kicad,lcsc,mouser,pcbway,spice} ~/.qoder-cn/skills/
+```
+
+上游连不上时：直接用本仓库的 `skills/kicad-happy/`（同样拷进 skills 目录），细节见该目录的 `README.md`。
+
+依赖：Python 3.10+；**无必需依赖**（分析脚本只用标准库）；可选 `requests` / `playwright` / `pdftotext` / `jsonschema`。`spice` 需要 `ngspice` / `ltspice` / `xyce` 之一；`kicad` / `spice` / `emc` 读的是 KiCad 文件，对 `.eprj3` 工程不直接适用。
+
+许可：MIT，保留 `LICENSE` 与版权声明。
 
 ## 4. 目标目录与"多套目录会漂移"
 
