@@ -1,0 +1,1 @@
+f30c3fc60b5e21e612d6a8cd5e8b041b0ae10d4c85b342c2272592ce368d4628 *MiniCam2.kicad_pcb

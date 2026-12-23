@@ -1,6 +1,6 @@
 ---
 name: hardware-product-development
-description: 用可制造、可验证、可复现的方式开发实体硬件产品（PCB + 固件 + 3D 外壳 + 制造文件的一体化项目），也用于独立评审/复审别人（或 AI）生成的硬件设计。当用户要从零设计或改版一块电路板/带外壳的硬件产品，要跑 ERC/DRC、布线、Gerber/BOM/CPL、3D 打印外壳、固件联调，或要判断一个硬件项目"是不是真的能打样、有没有隐藏缺陷"时使用。核心是"阶段门 + 单一事实源 + 能证伪的验证 + 设计闭环与成品可用分离"，专治自证型检查、文档漂移、料号与封装不符、修复过冲和跨域返工。触发词：硬件产品设计、画 PCB、原理图、布线、打样、可制造、DFM/DFT、外壳设计、硬件评审、复审、找缺陷、DRC/ERC、Gerber、BOM、CPL、固件联调、摄像头/模组硬件集成。若工作区存在 `_aihw` 工具链，优先用 `hw gates/manifest`、kicad-happy 与 FreeCAD MCP 做现场验证。走嘉立创EDA专业版 CLI（`lceda-pro` / 官方 `easyeda-cli`、`.eprj3` 工程）时同样适用，路线选择与阶段门映射见 `references/lceda-cli-route.md`。
+description: 用可制造、可验证、可复现的方式开发实体硬件产品（PCB + 固件 + 3D 外壳 + 制造文件的一体化项目），也用于独立评审/复审别人（或 AI）生成的硬件设计。当用户要从零设计或改版一块电路板/带外壳的硬件产品，要跑 ERC/DRC、布线、Gerber/BOM/CPL、3D 打印外壳、固件联调，或要判断一个硬件项目"是不是真的能打样、有没有隐藏缺陷"时使用。核心是"阶段门 + 单一事实源 + 能证伪的验证 + 设计闭环与成品可用分离"，专治自证型检查、文档漂移、料号与封装不符、修复过冲和跨域返工。触发词：硬件产品设计、画 PCB、原理图、布线、打样、可制造、DFM/DFT、外壳设计、硬件评审、复审、找缺陷、DRC/ERC、Gerber、BOM、CPL、固件联调、摄像头/模组硬件集成。也可作为**全程导师/全程助手**（带硬件零基础的人从需求走到实物，每阶段讲解+检查清单+停下等确认，见 `references/mentor-mode.md`）。若工作区存在 `_aihw` 工具链，优先用 `hw gates/manifest`、kicad-happy 与 FreeCAD MCP 做现场验证。走嘉立创EDA专业版 CLI（`lceda-pro` / 官方 `easyeda-cli`、`.eprj3` 工程）时同样适用，路线选择与阶段门映射见 `references/lceda-cli-route.md`。
 agent_created: true
 ---
 
@@ -58,12 +58,22 @@ DRC 要 0 个 error（warning 单独列）；制造包现场重导比对；下�
 
 走嘉立创EDA CLI 时用 `references/lceda-cli-route.md` 里那条更具体的版本；评审 / 蓝军入口的提示词也在那里。
 
+## 全程导师 / 全程助手模式（可选身份）
+
+这个 skill 既能"替你做板"，也能**当全程导师带新手做**：
+
+- 入口句：「**按 hardware-product-development 的全程导师模式，带我做 <产品>**」；懂硬件只想省时间则说「助手模式 / 直接做」。
+- 导师模式节奏：每阶段 **讲人话 → 决策表/检查清单 → ⏸ 停下等确认 → 落盘（STATE.md / decisions.md / project.json.stage）**；收尾固定三栏（设计闭环 / 可打样 / 成品可用）+ 下一步要确认的 1–3 条。
+- 谁拍板：外观/尺寸/颜色/关键取舍/费用/**付款**/接受风险/命名由用户定；选料与实现细节助手自主但留决策记录。
+- 红线：不一口气做完；不替用户付款；不用"待实物"掩盖能验证的缺陷；不说"已修复"无证据；不承诺一次成功。
+- 完整角色定义、术语讲解规则、六阶段"导师交付/用户确认"表、进度看板、触发句、**需求采集 10 方面 + 填空模板** 与 Mark4 示范流程见 `references/mentor-mode.md`。
+
 ## 工具链路线（开工先选一条，一块板只选一条）
 
 | | 路线 A：KiCad | 路线 B：嘉立创EDA 专业版 CLI |
 | --- | --- | --- |
 | 工程文件 | `.kicad_sch` / `.kicad_pcb` | `.eprj3`（`sch/*.esch2`、`pcb/*.epcb2`） |
-| 执行层 | `_aihw`（`hw doctor/gates/manifest`）、kicad-happy、FreeCAD MCP | `lceda-pro`（流程层）+ 官方 `easyeda-cli`（机制层） |
+| 执行层 | `_aihw`（`hw doctor/gates/manifest`）、kicad-happy、FreeCAD MCP | `lceda-pro`（自研，流程层）+ `easyeda-cli`（官方，机制层） |
 | 深度分析 | `kicad` / `spice` / `emc` skill | 官方扩展与 skill（KiPI 电源完整性、Freerouting/DeepPCB 布线、原理图审查） |
 | 详见 | `references/local-toolchain.md` | `references/lceda-cli-route.md` |
 
@@ -136,7 +146,7 @@ DRC 要 0 个 error（warning 单独列）；制造包现场重导比对；下�
 ### 2. PCB/布线：几何是合同
 - DRC 0 error/0 未连接；网表↔PCB 逐节点（含固定脚显式映射）。
 - 关键几何实测：贴边、插头/卡通道、散热焊盘、固定脚中心距、板框与安装孔。
-- 自动布线用成熟工具（Freerouting + DSN/SES），不用自写 A*。
+- 自动布线用成熟工具（Freerouting + DSN/SES），不用自写 A*；只有成熟工具在既有结构上反复不收敛、且没有更好的外部通道时，才允许走"网格 A* + 协商拥塞 + 独立连续几何 checker"的兜底（配方与阈值见 `references/lceda-cli-route.md` 实战补充）。
 - **设计即测试**：预留测试点（3V3/VBAT/GND/UART/BOOT/EN）、电流测量跳线、基准点（fiducial）、烧录/调试 access。
 - 每次改板全板重布，重导全套制造文件。
 
@@ -175,7 +185,9 @@ DRC 要 0 个 error（warning 单独列）；制造包现场重导比对；下�
 - 评审只认原始产物，不认总结与 README。
 - 每条 PASS 附原始数值；每条"已修复"附文件/行号/几何数值。
 - 评审方也要自校准：先用已知好/坏样本验证判据，再下结论；被推翻时回读原始文件，不辩护。
-- 完整流程、严重度、报告模板见 `references/audit-playbook.md`。
+- **先覆盖后取证**：按 `references/review-checklists.md` 的 19 维矩阵填 ✅/⚠️/❌，再逐维取证。最容易漏的是去耦距离、接口 ESD、电池 NTC/保险丝、热预算、DFT、供应链、RTM——不要只审"能不能工作/装不装得上"。
+- 报告附覆盖矩阵、RTM（P0 需求逐条）与降额表；清单只决定"查什么"，证据标准仍以 audit-playbook 为准（每条断言可证伪 + 坏样本反证）。
+- 完整流程、严重度、报告模板见 `references/audit-playbook.md`；跨域检查项见 `references/review-checklists.md`。
 
 ## 执行层：优先使用本地工具链（若存在）
 
@@ -218,7 +230,7 @@ python _aihw/bin/hw.py doctor
 - `references/audit-playbook.md` — 评审角色、严重度、证据账本、报告模板、停止规则、命令附录。
 - `references/local-toolchain.md` — 本地执行层：hw doctor/new/gates/manifest/status/report、kicad-happy 深度分析、ESP-IDF 构建、FreeCAD MCP、假 FAIL 排查。
 - `references/lceda-cli-route.md` — 路线 B（嘉立创EDA CLI）：两个 CLI skill 的分工、阶段门到 `.eprj3` 的映射、DRC 判据与坑、开工/评审提示词、已知限制、与其他 skill 的交接。
-- `references/review-checklists.md` — 评审清单库：18 维覆盖矩阵、各域清单、RTM 与降额表模板、常见假 PASS 案例。
+- `references/review-checklists.md` — 评审清单库：19 维覆盖矩阵（v2，2026-12-19 由 Mark4 八轮评审补「人机/声光可达」）、各域清单、RTM 与降额表模板、常见假 PASS 案例。
 - `env/README.md` — 在新机器上重建 AI 硬件开发环境（分步安装 + 验证命令 + 已知坑）；`env/machine-baseline.md` 是本机实测基线。
 - `skills/README.md` — 哪些 skill 随仓库分发、哪些按官方来源安装、哪些来源未标注只能从旧机器拷贝。
 - `references/complex-products.md` — 复杂产品升级：L1/L2/L3 分级、架构门与接口矩阵、RTM、分层自动化验证、SI/PI、并行开发、合规量产、从头做复杂产品的前置动作清单。

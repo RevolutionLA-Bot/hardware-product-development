@@ -1,0 +1,21 @@
+# KiCad / CAD
+*.kicad_prl
+fp-info-cache
+*.bak
+*-backups/
+_autosave-*
+
+# build
+build/
+dist/
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# secrets
+.env
+*.token

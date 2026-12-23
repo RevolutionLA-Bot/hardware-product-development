@@ -1,0 +1,2 @@
+36244a6335e076c4313505f65373eb14eb94d2880f6dfef32ebd6a0827851c2e *MiniCam2.kicad_pcb
+bf1e2498a2df93b242f3ab872fb336a0a2be4426eae04a5c0bac2deb3c4f3bae *BOM_JLC_V1.csv

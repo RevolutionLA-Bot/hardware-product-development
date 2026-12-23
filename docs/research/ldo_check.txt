@@ -1,0 +1,11 @@
+== ME6211 == total=0 basic=0
+== XC6206P332 == total=0 basic=0
+== LDO 3.3V == total=40 basic=0
+== 662K == total=1 basic=0
+== HT7333 == total=1 basic=0
+== 0R 0402 == total=40 basic=0
+== 0欧姆 0603 == total=40 basic=4
+  C2286 KT-0603R                   0603         $0.0073 | -40℃~+85℃ 1.8V~2.4V 120° 20mA 300mcd 40mW 615
+  C2290 KT-0603W                   0603         $0.0122 | -40℃~+85℃ 100mW 120° 2.6V~3.1V 360mcd 5mA Dis
+  C14709 BLM18PG121SN1D             0603         $0.0147 | -55℃~+125℃ 1 120Ω@100MHz 2A 50mΩ ±25% 0603 Fe
+  C1002 GZ1608D601TF               0603         $0.0189 | -55℃~+125℃ 1 200mA 450mΩ 600Ω@100MHz ±25% 060

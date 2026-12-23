@@ -1,0 +1,55 @@
+{
+  "name": "{{PROJECT_NAME}}",
+  "rev": "V0.1",
+  "stage": 0,
+  "description": "",
+  "owner": "",
+  "requirements": [
+    {
+      "id": "R1",
+      "priority": "P0",
+      "text": "描述一条必须满足的功能",
+      "implementation": "",
+      "verification": "",
+      "status": "open"
+    }
+  ],
+  "non_goals": [
+    "明确不做的功能（例如：不做无线、不做音频）"
+  ],
+  "interfaces": {
+    "board": {
+      "outline_mm": null,
+      "mounting": "",
+      "connectors": []
+    },
+    "power": {
+      "input": "",
+      "rails": []
+    },
+    "mechanical": {
+      "enclosure": "",
+      "fasteners": "",
+      "environment": ""
+    }
+  },
+  "design": {
+    "schematic": "",
+    "pcb": ""
+  },
+  "decisions": [],
+  "accepted_risks": [],
+  "release": {
+    "gerber_zip": "",
+    "bom_csv": "",
+    "cpl_csv": "",
+    "enclosure": [],
+    "firmware": "",
+    "forbidden_tokens": []
+  },
+  "toolchain": {
+    "kicad": "10.x",
+    "freecad": "1.1.x",
+    "idf": ""
+  }
+}

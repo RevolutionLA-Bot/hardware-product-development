@@ -85,6 +85,27 @@
 
 ---
 
+### 5.1 低功耗唤醒电平真值表（浅睡/待机必写）
+
+"进浅睡但仍耗 30–50 mA" 的头号根因是**唤醒触发电平与 armed 状态同相**：`esp_light_sleep_start()` 见唤醒源已满足就立即返回，`while(armed) sleep()` 退化成 delay 空转，永远进不去浅睡。
+
+| 项 | 要求 |
+|---|---|
+| armed 状态电平 | 必须 **≠** 唤醒触发电平 |
+| 触发事件电平 | 与 armed 相反（如"电源拨杆 OFF = 上拉高电平 → `GPIO_INTR_HIGH_LEVEL`"） |
+| 多唤醒源 | 每个源在 armed 状态都要与各自触发电平相反；醒来后 `gpio_wakeup_disable()` 清掉本次用过的源，别让残留唤醒源影响下次睡眠 |
+| 极性来源 | 活跃电平宏（如 `SW_ON_LEVEL 0` 低有效）：`ON=低` 的"退出事件"往往是**高** → HIGH 唤醒 |
+
+- 审查动作（不必等实测，一行代码 + 真值表即可判定）：写出每个唤醒源的 `(pin, armed_level, trigger_level, GPIO_INTR_xxx)` 表，检查 `while(armed) light_sleep()` 的 armed 条件与 `gpio_wakeup_enable(level)` **不能同时为真**；可配 `scripts/wake_level_check.py` 做静态检查。
+- 反面案例：电源拨杆 ON=低电平；`while(!recOn && pwrOn) sleep()` 在 armed 时 IO21 就是低；却配了 `gpio_wakeup_enable(SW_PWR_PIN, GPIO_INTR_LOW_LEVEL)` → 入睡前唤醒源已触发 → 永不入睡，评审 N1 靠真值表一眼看穿；DVT 电流必超。
+- 另一条：`loop()` 里"开机但不工作"的分支如果写 `delay(50)`，那是 30–50 mA 的活动电流（与关机浅睡差 20 倍）。空闲态要么进浅睡（带上述唤醒表），要么在说明书里写清"不用就拨到关"。
+- 烧录/睡眠：esptool 走 DTR/RTS 复位进 ROM，不运行固件 loop；浅睡不妨碍重新烧录（别因此不敢让空闲态睡）。
+
+### 5.2 固件产物单一来源（dist/ 与 build/ 双目录坑）
+
+- 若编译输出在 `firmware/<sketch>/dist/`，而门禁（`hw gates`）读的是 `firmware/build/*.bin`：**每次编译后必须把 3 个 bin 同步到 build/，再生成 manifest、再跑 gates**，并核对 gates 打印的哈希 = 本次编译哈希。本项目曾出现 gates 报旧 bin 哈希（1090832 / 旧 sha）而实际已重编译。
+- 反之，改完代码只同步 dist/ 就发版 = 门禁与交付件脱节；把"dist→build 同步 + 哈希比对"写进发布检查项。
+
 ## 6. 上电与首件（Bring-up）
 
 按顺序做，任何一步失败就停，不跳步：

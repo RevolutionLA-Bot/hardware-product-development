@@ -9,6 +9,8 @@
 - 大件（KiCad / FreeCAD 便携版、`_aihw`、`_toolchain`）**不在本仓库里**，含第三方二进制。2026-12-23 实测：KiCad 便携版 93,810 个文件 ≈ 3.19 GB、FreeCAD 便携版 35,637 个文件 ≈ 2.15 GB、`_aihw` 2,603 个文件 ≈ 66 MB（`_toolchain` 整体未测，还含 `libs` / `_downloads` / `_staging` 等，实际更大）。要么从旧机器整体拷贝（走网络或移动硬盘），要么按 `docs/toolchain/安装清单.md` 重新下载。
 - 不要把任何 token、密码、API Key 写进工程、脚本或仓库。
 
+**想一步到位**：把 [`env/DEPLOY-PROMPT.md`](DEPLOY-PROMPT.md) 里那段提示词整段贴给新机器的 Agent，它会按本文件执行并逐步验证。
+
 ## 0. 先跑体检，确认缺什么
 
 ```bash
@@ -71,7 +73,7 @@ bash ~/.qoder-cn/skills/easyeda-cli/scripts/detect-easyeda-cli.sh --text
 
 ## 4. `_aihw` 门禁与脚手架
 
-`_aihw` 把阶段门变成现场命令（`hw doctor / new / gates / manifest / status / report`），是路线 A 的执行层。它**不在本仓库里**，从旧机器整体拷贝，或按 `docs/toolchain/_aihw-部署报告_2026-11-21.md` 重建。
+`_aihw` 把阶段门变成现场命令（`hw doctor / new / gates / manifest / status / report`），是路线 A 的执行层。**本仓库的 `aihw/` 目录就是它的文本部分**（`bin/hw.py`、`setup/`、`knowledge/`、`mcp/`、`template/`），可以直接从仓库重建；`vendor/kicad-happy`（第三方）与 `.venv`（依赖）不在仓库里，按 `aihw/setup/requirements*.txt` 装依赖，kicad-happy 的 11 个技能本机没有就另行获取。从旧机器整体拷贝仍然最省事。部署经过见 `docs/toolchain/_aihw-部署报告_2026-11-21.md`。
 
 ```bash
 source _aihw/setup/env.sh          # Git Bash
@@ -100,6 +102,7 @@ bash install.sh ~/.qoder-cn/skills      # 装 hardware-product-development + har
 | ngspice / LTspice / Xyce | `spice` skill 需要一个仿真器 | 本机**都没装**；不装就跑不了仿真 |
 | Blender | 渲染 | 本机未装 |
 | 官方扩展（KiPI 电源完整性、下单前 DFM、AI 生成外壳） | 补齐分析/下单/结构环节 | 需在嘉立创EDA 里**手动导入** `.eext` |
+| MCP（lceda / kicad / freecad） | 让 Agent 直接调工具，而不只靠 CLI | 模板在 `aihw/mcp/*.mcp.json`，注册方法见第 10 节；MCP 会掉线，掉了不代表环境坏了 |
 
 ## 8. 已知坑（换机器时最容易踩）
 
@@ -116,3 +119,22 @@ bash install.sh ~/.qoder-cn/skills      # 装 hardware-product-development + har
 3. `python -X utf8 _aihw/bin/hw.py doctor` 关键项 PASS。
 4. Skills 能被 Agent 识别（列一次可用 skill）。
 5. 拿一个**小任务**实跑一遍：让 Agent 用 `lceda-pro` 建一个空工程并导出网表，确认磁盘有产物——比"装上了"可靠得多。
+
+## 10. MCP 注册（可选，但很多人要）
+
+MCP 让 Agent 直接调工具，而不是只靠 CLI。**它不是必须的**：`hw.py` 的门禁与 `lceda-pro` CLI 都不依赖 MCP，先保证门禁和 CLI 能跑，再加 MCP。
+
+模板在 `aihw/mcp/`，三个服务器：
+
+| 服务器 | 启动方式 | 备注 |
+| --- | --- | --- |
+| `lceda` | `lceda-pro.exe --mcp stdio`（或 `easyeda-pro --mcp stdio`） | 官方 CLI 自带；也可以走 `lceda-pro --mcp http --port 3030 --token <t>`，对外暴露时**必须**绑 `--host` 并设 `--token` |
+| `kicad` | `kicad-mcp-pro.exe --transport stdio --profile agent_full --mode write`，`env` 里 `KICAD_MCP_KICAD_CLI` 指向 `kicad-cli.exe` | 需要 KiCad 便携版在位 |
+| `freecad` | `uv --directory <freecad-mcp 目录> run freecad-mcp` | 需先在 FreeCAD 里启动 RPC Server（默认 `127.0.0.1:9875`）；不要让 Agent 擅自重启 FreeCAD |
+
+注册要点：
+
+- 把对应 JSON 合并进 Agent 客户端的 MCP 配置，然后**重载客户端**；路径按新机器改（模板里是本机的绝对路径）。
+- 逐个确认能连上；连不上就如实报告，不要假装可用。
+- MCP 掉线很常见（本机 `lceda` 与 `kicad` 都掉过），**CLI 仍然可用**，不要因为 MCP 断了就以为环境坏了。
+- 细节见 `aihw/mcp/README.md`。

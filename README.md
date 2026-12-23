@@ -199,6 +199,10 @@ python scripts/audit_skeleton.py
 | `skills/` | 随仓库分发的 `lceda-pro`（嘉立创EDA CLI 流程层）+ 官方 `easyeda-cli` 的固定版本安装说明 |
 | `docs/workspace/` | 工作区规约（工具链登记、EDA 政策、六条硬规则）、标准流程、导师指南 |
 | `docs/toolchain/` | 工具链安装清单、`_aihw` 部署报告与体检报告 |
+| `aihw/` | `_aihw` 的文本部分（`hw.py`、环境脚本、知识库、MCP 模板、项目脚手架），新机器可从仓库重建 |
+| `docs/projects/` | 各项目的经验文档（Mark4 / MiniCam2 / spy-cam / pc-performance-cat / xiaozhi-xmini-c3-4g / Xiaoxiaobai 的 md/txt，不含设计文件与订单证据） |
+| `docs/research/` | 选型与约束分析笔记、BOM 定稿与引脚映射、LCSC 核查结果 |
+| `env/DEPLOY-PROMPT.md` | 一段可直接贴给新机器 Agent 的部署提示词 |
 
 一条命令装三个 skill（`hardware-product-development` + `hardware-copilot` + `lceda-pro`）：
 

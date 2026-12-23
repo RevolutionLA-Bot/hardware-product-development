@@ -1,0 +1,77 @@
+ 1/37 C16133    BASIC  pref=False price=0.2766 stock=None | 100uF 钽电容 CASE-B | TAJB107K006RNJ -55℃~+125℃ 1.7Ω@100kHz 100uF 6.3V ±10% CASE-B
+ 2/37 C52923    BASIC  pref=False price=0.0063 stock=None | 10uF 0402 | CL05A105KA5NQNC 1uF 25V X5R ±10% 0402 Multilayer Ceramic Capa
+ 3/37 C1555     BASIC  pref=False price=0.0024 stock=None | 22pF 0402 | 0402CG220J500NT 22pF 50V C0G ±5% 0402 Multilayer Ceramic Capa
+ 4/37 C2286     BASIC  pref=False price=0.0077 stock=None | LED 红 0603 | KT-0603R -40℃~+85℃ 1.6mm x 0.8mm square LED 1.8V~2.4V 
+ 5/37 C72043    EXTEND pref=False price=0.024 stock=None | LED 绿 0603 | 19-217/GHC-YR1S2/3T -40℃~+85℃ 110mW 120° 199mcd 20mA 3.3V 518nm 5
+ 6/37 C151983   EXTEND pref=False price=0.0394 stock=None | ESD二极管 SOD-523 | BSD5C051L 1 13V 150nA 2.5pF 3A@8/20us 5V 6V Bidirection
+ 7/37 C8598     BASIC  pref=False price=0.0262 stock=None | 肖特基 B5819W SOD-123 | B5819W SL 1A 40V 600mV@1A 9A Independent SOD-123 Schott
+ 8/37 C396643   EXTEND pref=False price=0.0458 stock=6782 | IR LED 850nm 0603 | E6C0603IRAC1UDA(850nm) -40℃~+90℃ 1.45V 120° 45nm 5V 65mA 850nm 8mW/s
+ 9/37 C47647    EXTEND pref=False price=0.0624 stock=None | JST-PH 2P 座 | PH-2PSurface Mount，Right Angle -25℃~+85℃ 1 1x2P 2 250V 2A 2P 2mm Brass PA PH
+10/37 C165948   EXTEND pref=False price=0.1873 stock=None | USB-C 母座 16P | TYPE-C-31-M-12 -30℃~+80℃ 1 10,000 cycles 16P 20V 5A 7.35mm F
+11/37 C124359   EXTEND pref=False price=0.1967 stock=None | 2x10 排针 2.54 | B-2100S20P-B110 -40℃~+105℃ 2 2.54mm 2.54mm 2.54mm 20P 2x10P 3
+12/37 C239062   EXTEND pref=False price=0.2464 stock=5907 | 1.25mm 2P 座 | 10114829-10102LF -40℃~+105℃ 1 1.25mm 1A 1x2P 2 2P 3.2mm 4.2mm 
+13/37 C262276   EXTEND pref=False price=0.128 stock=None | FFC 24P 0.5mm 座 | AFC01-S24FCC-00 0.3mm 0.5mm 24P 2mm Bottom Contact Copper all
+14/37 C85840    EXTEND pref=False price=0.0297 stock=None | 磁珠 0805 220R | BLM21PG221SN1D 1 220Ω@100MHz 2A 45mΩ ±25% 0805 Ferrite Beads
+15/37 C38117    EXTEND pref=False price=0.0589 stock=None | 电感 10uH SWPA4030 | SWPA4030S100MT 1.5A 10uH 130mΩ 2.4A ±20% SMD,4x4mm Power Ind
+16/37 C8545     BASIC  pref=False price=0.0173 stock=None | 2N7002 SOT-23 | 2N7002 1 N-channel 115mA 2.5V 225mW 25pF 50pF 5pF 5Ω
+17/37 C15127    BASIC  pref=False price=0.0962 stock=None | AO3401A SOT-23 | AO3401A 1 P-Channel 14nC@10V 30V 47mΩ@10V、60mΩ@4.5V、8
+18/37 C423262   EXTEND pref=False price=0.0046 stock=None | 976k 0402 | 0402WGD9763TCE -55℃~+155℃ 50V 62.5mW 976kΩ Thick Film Resist
+19/37 C423299   EXTEND pref=False price=0.0039 stock=None | 215k 0402 | 0402WGD2153TCE -55℃~+155℃ 215kΩ 50V 62.5mW Thick Film Resist
+20/37 C11702    BASIC  pref=False price=0.0013 stock=None | 1k 0402 | 0402WGF1001TCE -55℃~+155℃ 1kΩ 50V 62.5mW Thick Film Resistor
+21/37 C25744    BASIC  pref=False price=0.0028 stock=None | 10k 0402 | 0402WGF1002TCE -55℃~+155℃ 10kΩ 50V 62.5mW Thick Film Resisto
+22/37 C23186    BASIC  pref=False price=0.0015 stock=None | 5.1k 0603 | 0603WAF5101T5E -55℃~+155℃ 100mW 5.1kΩ 75V Thick Film Resisto
+23/37 C247100   EXTEND pref=False price=0.003 stock=None | 2.43R 0805 | 0805W8F243KT5E -55℃~+155℃ 125mW 150V 2.43Ω Thick Film Resist
+24/37 C338650   EXTEND pref=False price=0.1193 stock=73 | 轻触开关 90度 | K2-1102AQ-N4CW-01 -25℃~+85℃ 10.5mm 100,000 cycles 12V 2.5N 50mA
+25/37 C318884   BASIC  pref=False price=0.0207 stock=None | 轻触开关 TS-1187A | TS-1187A-B-A-B -30℃~+85℃ 1.5mm 1.6N 100,000 cycles 12V 5.1mm
+26/37 C12044    EXTEND pref=True price=0.1422 stock=None | TP4057 充电IC SOT23-6 | TP4057-42-SOT26-R -40℃~+85℃ 1 4.2V 40uA 4V~9V 500mA Charging IC
+27/37 C2892669  EXTEND pref=False price=0.0432 stock=None | XC6206-2.8V LDO SOT-23 | XC6206-2.8V -40℃~+85℃@(Ta) 1 1uA 2.8V 250mA 350mV@(30mA) 
+28/37 C2157792  EXTEND pref=False price=0.8341 stock=None | PCF85063 RTC SO-8 | PCF85063AT/AAZ -40℃~+85℃ 220nA 900mV~5.5V Built-in I2C Progr
+29/37 C128413   EXTEND pref=False price=0.3093 stock=None | SN74LVC1G373 SOT23-6 | SN74LVC1G373DBVR -40℃~+125℃ 1 1.5ns 1.5ns 1.65V~5.5V 10uA 1ns 
+30/37 C78988    EXTEND pref=False price=0.1508 stock=None | SY8089 DCDC SOT23-5 | SY8089AAAC -40℃~+85℃@(TA) 1 1MHz 2.7V~5.5V 2A 55uA Adjus
+31/37 C90465    EXTEND pref=False price=0.9743 stock=None | PIR AS312 | AS312 插件 Human Body Sensing Sensor ROHS
+32/37 C29175    EXTEND pref=False price=0.2213 stock=None | RT9166-1.2V LDO | RT9166-12GVL -40℃~+125℃@(Tj) 1 1.2V 220uA 230mV@(300mA) 30
+33/37 C347457   EXTEND pref=False price=0.0993 stock=None | AP1511B SOT23-6 | AP1511B -40℃~+125℃ 2.5V~5.5V 3Ω SOT-26 Relay / Coil D
+34/37 C2913202  EXTEND pref=False price=5.3488 stock=None | ESP32-S3-WROOM-1-N16R8 | ESP32-S3-WROOM-1-N16R8 -103.5dBm -40℃~+65℃ 2.4GHz 20.5dBm 355mA 3V~3
+35/37 C181780   EXTEND pref=False price=0.0578 stock=None | MT9284-28J SOT23-6 | MT9284-28J -40℃~+85℃ 1 1.2MHz 2.5V~5.5V Analog、PWM Boost
+36/37 C364577   EXTEND pref=False price=0.546 stock=None | LTR-303ALS 环境光 | LTR-303ALS-01 -30℃~+70℃ 0.7mm 16bit 2.4V~3.6V 2mm 2mm 64klx
+37/37 C32346    BASIC  pref=False price=0.1677 stock=None | 32.768kHz 晶振 | Q13FC13500004 -40℃~+85℃ 12.5pF 32.768kHz 70kΩ SMD crystal o
+
+===== SUMMARY TABLE =====
+料号         用途                        基础库     优选    单价$
+C16133     100uF 钽电容 CASE-B          是       否     0.2766
+C52923     10uF 0402                 是       否     0.0063
+C1555      22pF 0402                 是       否     0.0024
+C2286      LED 红 0603                是       否     0.0077
+C72043     LED 绿 0603                否       否     0.024
+C151983    ESD二极管 SOD-523            否       否     0.0394
+C8598      肖特基 B5819W SOD-123        是       否     0.0262
+C396643    IR LED 850nm 0603         否       否     0.0458
+C47647     JST-PH 2P 座               否       否     0.0624
+C165948    USB-C 母座 16P              否       否     0.1873
+C124359    2x10 排针 2.54              否       否     0.1967
+C239062    1.25mm 2P 座               否       否     0.2464
+C262276    FFC 24P 0.5mm 座           否       否     0.128
+C85840     磁珠 0805 220R              否       否     0.0297
+C38117     电感 10uH SWPA4030          否       否     0.0589
+C8545      2N7002 SOT-23             是       否     0.0173
+C15127     AO3401A SOT-23            是       否     0.0962
+C423262    976k 0402                 否       否     0.0046
+C423299    215k 0402                 否       否     0.0039
+C11702     1k 0402                   是       否     0.0013
+C25744     10k 0402                  是       否     0.0028
+C23186     5.1k 0603                 是       否     0.0015
+C247100    2.43R 0805                否       否     0.003
+C338650    轻触开关 90度                  否       否     0.1193
+C318884    轻触开关 TS-1187A             是       否     0.0207
+C12044     TP4057 充电IC SOT23-6       否       是     0.1422
+C2892669   XC6206-2.8V LDO SOT-23    否       否     0.0432
+C2157792   PCF85063 RTC SO-8         否       否     0.8341
+C128413    SN74LVC1G373 SOT23-6      否       否     0.3093
+C78988     SY8089 DCDC SOT23-5       否       否     0.1508
+C90465     PIR AS312                 否       否     0.9743
+C29175     RT9166-1.2V LDO           否       否     0.2213
+C347457    AP1511B SOT23-6           否       否     0.0993
+C2913202   ESP32-S3-WROOM-1-N16R8    否       否     5.3488
+C181780    MT9284-28J SOT23-6        否       否     0.0578
+C364577    LTR-303ALS 环境光            否       否     0.546
+C32346     32.768kHz 晶振              是       否     0.1677

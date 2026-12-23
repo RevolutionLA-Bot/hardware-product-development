@@ -1,0 +1,69 @@
+=== Review Summary [stage: layout] ===
+
+--- current_capacity ---
+  [1] WARNING CC-002: Narrow signal: BAT min 0.09mm
+      Rec: Widen trace or verify signal integrity requirements.
+  [2] WARNING CC-002: Narrow signal: BAT_ADC min 0.09mm
+      Rec: Widen trace or verify signal integrity requirements.
+  [3] WARNING CC-002: Narrow signal: BOOT min 0.09mm
+      Rec: Widen trace or verify signal integrity requirements.
+  [4] WARNING CC-002: Narrow signal: CAM_D0 min 0.09mm
+      Rec: Widen trace or verify signal integrity requirements.
+  [5] WARNING CC-002: Narrow signal: CAM_D1 min 0.09mm
+      Rec: Widen trace or verify signal integrity requirements.
+  [6] WARNING CC-002: Narrow signal: CAM_D5 min 0.09mm
+      Rec: Widen trace or verify signal integrity requirements.
+  [7] WARNING CC-002: Narrow signal: CAM_D6 min 0.09mm
+      Rec: Widen trace or verify signal integrity requirements.
+  [8] WARNING CC-002: Narrow signal: CAM_D7 min 0.09mm
+      Rec: Widen trace or verify signal integrity requirements.
+  [9] WARNING CC-002: Narrow signal: CAM_HREF min 0.09mm
+      Rec: Widen trace or verify signal integrity requirements.
+  [10] WARNING CC-002: Narrow signal: CAM_PCLK min 0.09mm
+      Rec: Widen trace or verify signal integrity requirements.
+  [11] WARNING CC-002: Narrow signal: CAM_PWDN min 0.09mm
+      Rec: Widen trace or verify signal integrity requirements.
+  [12] WARNING CC-002: Narrow signal: CAM_SCL min 0.09mm
+      Rec: Widen trace or verify signal integrity requirements.
+  [13] WARNING CC-002: Narrow signal: CAM_SDA min 0.09mm
+      Rec: Widen trace or verify signal integrity requirements.
+  [14] WARNING CC-002: Narrow signal: CAM_VSYNC min 0.09mm
+      Rec: Widen trace or verify signal integrity requirements.
+  [15] WARNING CC-002: Narrow signal: CAM_XCLK min 0.09mm
+      Rec: Widen trace or verify signal integrity requirements.
+  [16] WARNING CC-002: Narrow signal: CHRG min 0.09mm
+      Rec: Widen trace or verify signal integrity requirements.
+  [17] WARNING CC-002: Narrow signal: EN min 0.09mm
+      Rec: Widen trace or verify signal integrity requirements.
+  [18] WARNING CC-002: Narrow signal: LED_A min 0.09mm
+      Rec: Widen trace or verify signal integrity requirements.
+  [19] WARNING CC-002: Narrow signal: PROG min 0.09mm
+      Rec: Widen trace or verify signal integrity requirements.
+  [20] WARNING CC-002: Narrow signal: SD_CS min 0.09mm
+      Rec: Widen trace or verify signal integrity requirements.
+
+--- dfm ---
+  [21] ERROR DFM-001: Track spacing 0.0902mm below advanced minimum (0.1mm)
+      Rec: Approximate track spacing 0.0902mm is below advanced process minimum (0.1mm)
+  [22] ERROR DFM-001: Track width 0.09mm below advanced minimum (0.1mm)
+      Rec: Track width 0.09mm is below advanced process minimum (0.1mm)
+
+--- placement ---
+  [23] WARNING PM-002: D1 is 0.77mm from board edge
+      Rec: Move D1 further from board edge (currently 0.77mm, recommend >= 1.0mm)
+  [24] WARNING PM-002: D3 is 0.77mm from board edge
+      Rec: Move D3 further from board edge (currently 0.77mm, recommend >= 1.0mm)
+  [25] ERROR PM-002: J1 is 0.3mm from board edge
+      Rec: Move J1 further from board edge (currently 0.3mm, recommend >= 1.0mm)
+  [26] WARNING PM-002: R5 is 0.82mm from board edge
+      Rec: Move R5 further from board edge (currently 0.82mm, recommend >= 1.0mm)
+  [27] ERROR PM-002: SW2 is 0.05mm from board edge
+      Rec: Move SW2 further from board edge (currently 0.05mm, recommend >= 1.0mm)
+  [28] ERROR PM-002: SW3 is 0.05mm from board edge
+      Rec: Move SW3 further from board edge (currently 0.05mm, recommend >= 1.0mm)
+  [29] ERROR PM-002: U2 is 0.1mm from board edge
+      Rec: Move U2 further from board edge (currently 0.1mm, recommend >= 1.0mm)
+  [30] ERROR PM-002: U3 is 0.1mm from board edge
+      Rec: Move U3 further from board edge (currently 0.1mm, recommend >= 1.0mm)
+
+Total: 30 (7 errors, 23 warnings)

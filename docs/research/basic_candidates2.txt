@@ -1,0 +1,60 @@
+
+=== Battery Charger === (total 0, basic 0)
+
+=== battery management === (total 50, basic 0)
+
+=== Li-ion charger === (total 0, basic 0)
+
+=== Lithium Battery Charger === (total 0, basic 0)
+
+=== TP4056 SOP8 === (total 0, basic 0)
+
+=== MCP73831 === (total 1, basic 0)
+
+=== BQ24040 === (total 1, basic 0)
+
+===  charging IC === (total 50, basic 0)
+
+=== 充电管理 === (total 0, basic 0)
+
+=== Micro SD Card Connector === (total 50, basic 0)
+
+=== SD Card === (total 50, basic 0)
+
+=== TF Card === (total 50, basic 0)
+
+=== microSD socket === (total 4, basic 0)
+
+=== FPC 24P === (total 50, basic 0)
+
+=== FFC/FPC 24 === (total 50, basic 0)
+
+=== 24P 0.5mm 连接器 === (total 50, basic 0)
+
+=== USB C 16P female === (total 50, basic 0)
+
+=== TYPE-C 16P === (total 50, basic 0)
+
+=== USB2.0 Type-C === (total 50, basic 0)
+
+=== PH-2P JST === (total 49, basic 0)
+
+=== JST PH 2 === (total 50, basic 0)
+
+=== 1.25mm 2P connector === (total 50, basic 0)
+
+=== 磁珠 0805 600R === (total 2, basic 0)
+
+=== 2N7002 === (total 8, basic 0)
+
+=== AO3401 === (total 0, basic 0)
+
+=== SS14 === (total 50, basic 1)
+  C2480  SS14                           SMA(DO-214AC)    $0.017 | -55℃~+150℃ 1A 25A 300uA@40V 40V 550mV@1A Independent SMA(DO-
+
+=== 1N5819 === (total 50, basic 1)
+  C191023  1N5819WS                       SOD-323          $0.0112 | 1 Independent 1A 25A 40V 500uA@40V 600mV@1A SOD-323 Schottky
+
+=== ESP32-S3-WROOM-1-N8R2 === (total 2, basic 0)
+
+=== ESP32-S3-MINI-1-N8 === (total 2, basic 0)

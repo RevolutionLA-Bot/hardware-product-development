@@ -1,0 +1,39 @@
+=== MiniCam2 S4 PCB 断言（6层 + 制造要素 + 含parity DRC + 几何重叠反证）===
+  PASS  6 层板 [6]
+  PASS  设计器件位号 37/37 [37]
+  PASS  design.json 位号集合=PCB(排除FID)
+  PASS  fiducial FID1 存在且 F.Cu
+  PASS  fiducial FID2 存在且 B.Cu（含焊盘层）
+  PASS  7 关键网络过孔已开窗(探针可达) [['3V3', 'BAT', 'CAM_PCLK', 'GND', 'USB_DM', 'USB_DP', 'VIN_SYS']]
+  PASS  设计器件 37/37 有 LCSC 字段
+  PASS  设计器件 37/37 有 MPN 字段
+  PASS  设计器件 37/37 有 Manufacturer 字段
+  PASS  所有位号丝印隐藏（空间不足登记waiver）
+  PASS  板框 25x25mm [25.00x25.00]
+  PASS  网表真实网络 37 [37]
+  PASS  网表↔PCB 逐节点 0 缺失（无别名） [[]]
+  PASS  fab 规则 min_track_width=0.09 (JLC 4层) [0.09]
+  PASS  fab 规则 min_via=0.45/0.2
+  PASS  所有走线 >= fab 下限 0.09mm [min=0.0900mm]
+  PASS  In1.Cu=GND 平面
+  PASS  In4.Cu=VIN_SYS 电源平面
+  PASS  In1.Cu 零信号段（完整 GND 平面） [0]
+  PASS  In4.Cu 零信号段（完整 VIN_SYS 平面） [0]
+  PASS  In2.Cu 有信号走线（层映射生效） [70]
+  PASS  In3.Cu 有信号走线（层映射生效） [77]
+  PASS  In1.Cu GND 填充岛=1（未被切割） [isles=1]
+  PASS  In4.Cu VIN_SYS 填充岛=1（未被切割） [isles=1]
+  PASS  VIN_SYS 过孔全部落在 In4 平面内 [6/6]
+  PASS  GND stitching >= 10 过孔 [37]
+  PASS  J3 零 PTH（全贴片座） [PTH=0]
+  PASS  J3 4×SH SMD 焊盘接地
+  PASS  跨封装钻孔不切进任何 SMD 焊盘（同网络也禁） [[]]
+  PASS  反证 旧 HRO PTH 封装能检出 U1 重叠 [bad sample hits=2]
+  PASS  DRC 报告含 parity 检查
+  PASS  现场 DRC 0 未连接 [None]
+  PASS  现场 DRC 0 短路/间距/孔/板边距违规 [{}]
+  PASS  parity 无 J3 SH/S1 别名类 [[]]
+  PASS  parity 条目数 <= 64（37 LCSC + 27 NC）
+  PASS  反证 未布线基线未连接>100
+
+36/36 PASS

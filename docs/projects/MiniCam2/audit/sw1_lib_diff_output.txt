@@ -1,0 +1,19 @@
+=== SW1 封装库副本 vs PCB 实例（局部几何，只读）===
+库: C:/Users/LA-GPT/Desktop/HardWare/_toolchain/libs/custom/MiniCam.pretty/SW_SPDT_MK-12C02-G020.kicad_mod
+PCB: C:\Users\LA-GPT\Desktop\HardWare\Projects\MiniCam2\MiniCam2.kicad_pcb
+库焊盘 9 个 / PCB 焊盘 9 个
+
+| 焊盘 | 库 at / size / layers | PCB at / size / layers | 差异 |
+|---|---|---|---|
+| 1 | (-1.5, 0.0) / (0.9, 1.25) / ('F.Cu', 'F.Paste', 'F.Mask') | (-1.5, 0.0, 90.0) / (0.9, 1.25) / ('F.Cu', 'F.Mask', 'F.Paste') | at,layers |
+| 2 | (0.0, 0.0) / (0.9, 1.25) / ('F.Cu', 'F.Paste', 'F.Mask') | (0.0, 0.0, 90.0) / (0.9, 1.25) / ('F.Cu', 'F.Mask', 'F.Paste') | at,layers |
+| 3 | (3.0, 0.0) / (0.9, 1.25) / ('F.Cu', 'F.Paste', 'F.Mask') | (3.0, 0.0, 90.0) / (0.9, 1.25) / ('F.Cu', 'F.Mask', 'F.Paste') | at,layers |
+| 4 | (-3.1, -3.25) / (0.8, 0.93) / ('F.Cu', 'F.Paste', 'F.Mask') | (-3.1, -3.25, 90.0) / (0.8, 0.93) / ('F.Cu', 'F.Mask', 'F.Paste') | at,layers |
+| 5 | (4.5, -3.25) / (0.8, 0.93) / ('F.Cu', 'F.Paste', 'F.Mask') | (4.5, -3.25, 90.0) / (0.8, 0.93) / ('F.Cu', 'F.Mask', 'F.Paste') | at,layers |
+| 6 | (-3.1, -0.99) / (0.8, 1.6) / ('F.Cu', 'F.Paste', 'F.Mask') | (-3.1, -0.99, 90.0) / (0.8, 1.6) / ('F.Cu', 'F.Mask', 'F.Paste') | at,layers |
+| 7 | (4.5, -0.99) / (0.8, 1.6) / ('F.Cu', 'F.Paste', 'F.Mask') | (4.5, -0.99, 90.0) / (0.8, 1.6) / ('F.Cu', 'F.Mask', 'F.Paste') | at,layers |
+| NP1 | (-0.75, -2.12) / (1.0, 1.0) / ('*.Cu', '*.Mask') | (-0.75, -2.12, 90.0) / (1.0, 1.0) / ('*.Cu', '*.Mask') | at |
+| NP2 | (2.25, -2.12) / (1.0, 1.0) / ('*.Cu', '*.Mask') | (2.25, -2.12, 90.0) / (1.0, 1.0) / ('*.Cu', '*.Mask') | at |
+
+说明：at 第三项是焊盘自身旋转角（局部坐标）。库为 0°、PCB 为 90°，
+直接把 PCB 实例覆盖回库会改变该封装以后放置时的焊盘长宽方向，故本轮不覆盖库文件。

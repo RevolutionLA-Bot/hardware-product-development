@@ -1,0 +1,29 @@
+=== 第五轮整改断言（现场文件 + 第一性原理）===
+  PASS  S0-1 SW1 信号焊盘 3 个
+  PASS  S0-1 信号非对称 1.5+3.0 [x=-1.5/0.0/3.0]
+  PASS  S0-1 4 机械脚同侧(负Y) [y=-3.25/-0.99]
+  PASS  S0-1 2 个 NPTH 定位孔
+  PASS  S0-1 courtyard 宽≥8.4 [8.4mm]
+  PASS  S0-2 BOM 首行是纯表头 [位号,值,封装,立创料号,库状态,MPN,厂商,Datash]
+  PASS  S0-2 csv.DictReader 37 行 [37]
+  PASS  S0-2 MPN 全纯料号
+  PASS  S0-2 BOM 行数=design 件数
+  PASS  S0-2 有可复现 gen_bom.py
+  PASS  S1-1 R14 上端接 VIN_SYS(非BAT)
+  PASS  S1-3 J1 MP1/MP2 接地
+  PASS  S1-3 J2 10/11 接地
+  PASS  S1-3 J4 MP 接地
+  PASS  S1-4 sym-lib-table 含 power/Switch/Espressif
+  PASS  S1-5 网表无 NC 网络
+  PASS  S1-5 J1 pin18/21-24 独立 no-connect [['18', '21', '22', '23', '24']]
+  PASS  S1-5 design.json J1 无 NC 值
+  PASS  S1-6 datasheets 目录存在
+  PASS  回归 CAM_D4 在 GPIO39(pin35)
+  PASS  回归 D2/D5 已删
+  PASS  回归 J3.SH 接地
+  PASS  回归 BAT_ADC 接口
+  PASS  反证 判据抓 GPIO45(pin41)
+  PASS  反证 判据不误抓 GPIO39(pin35)
+  PASS  反证 旧对称1.5/1.5判据失败
+
+26/26 PASS

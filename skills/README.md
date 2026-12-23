@@ -19,6 +19,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1 -Target "$HOME\.
 
 装完重启 Agent 运行时，再列一次可用 skill 确认被识别。
 
+仓库根 skill 已包含 `references/mentor-mode.md`（全程导师 / 助手模式）与 19 维 `references/review-checklists.md`（v2）。本机其它 skills 目录（`~/.agents`、`~/.workbuddy`）里的旧副本会漂移，需要时用 `install.sh` / `install.ps1` 重装收敛。
+
 ## 2. 官方来源（按来源装，别复制进仓库）
 
 ### 必装：`easyeda-cli`（嘉立创EDA CLI 的机制层）

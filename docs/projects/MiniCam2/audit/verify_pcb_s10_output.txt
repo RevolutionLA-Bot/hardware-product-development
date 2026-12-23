@@ -1,0 +1,26 @@
+=== MiniCam2 S10 PCB 断言（4层 + 含parity DRC + 几何重叠反证）===
+  PASS  4 层板 [4]
+  PASS  PCB 位号 37/37 [37]
+  PASS  design.json 位号集合=PCB
+  PASS  板框 25x25mm [25.00x25.00]
+  PASS  网表真实网络 37 [37]
+  PASS  网表↔PCB 逐节点 0 缺失（无别名） [[]]
+  PASS  fab 规则 min_track_width=0.09 (JLC 4层) [0.09]
+  PASS  fab 规则 min_via=0.45/0.2
+  PASS  所有走线 >= fab 下限 0.09mm [min=0.0900mm]
+  PASS  In1.Cu=GND 平面
+  PASS  In2.Cu=VIN_SYS 电源平面
+  PASS  GND stitching >= 10 过孔 [24]
+  PASS  J3 零 PTH（全贴片座） [PTH=0]
+  PASS  J3 4×SH SMD 焊盘接地
+  PASS  跨封装钻孔不切进任何 SMD 焊盘（同网络也禁） [[]]
+  PASS  反证 旧 HRO PTH 封装能检出 U1 重叠 [bad sample hits=2]
+  PASS  DRC 报告含 parity 检查
+  FAIL  现场 DRC 0 未连接 [3]
+  PASS  现场 DRC 0 短路/间距/孔/板边距违规 [{}]
+  PASS  parity 无 J3 SH/S1 别名类 [[]]
+  PASS  parity 条目数 <= 64（37 LCSC + 27 NC）
+  PASS  反证 未布线基线未连接>100
+
+21/22 PASS
+  ★FAIL: 现场 DRC 0 未连接

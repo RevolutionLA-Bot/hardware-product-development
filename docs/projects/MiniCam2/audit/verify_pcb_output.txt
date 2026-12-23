@@ -1,0 +1,21 @@
+=== MiniCam2 PCB 阶段断言（现场文件 + 原始 DRC）===
+  PASS  PCB 位号 37/37 [37]
+  PASS  design.json 位号集合=PCB
+  PASS  板框 25x25mm [25.00x25.00]
+  PASS  PCB 无 NC 网络
+  PASS  网表真实网络 37 [37]
+  PASS  网表↔PCB 逐节点 0 缺失 [[]]
+  PASS  走线/过孔非空 [974 seg / 61 via]
+  PASS  双面均有走线
+  PASS  GND 双面铺铜且已填充 [2]
+  PASS  最小线宽 >= 0.09mm [0.090mm]
+  PASS  J1 pin18/21-24 无网络
+  PASS  J3.SH 别名 S1 焊盘接地
+  PASS  SW1 非对称 -1.5/0/+3.0
+  PASS  SW1 NPTH 2 个
+  PASS  现场 DRC 0 error [{'warning': 6}]
+  PASS  现场 DRC 0 未连接 [None]
+  PASS  现场 DRC 0 短路/间距/孔违规
+  PASS  反证 未布线基线未连接>0 [139]
+
+18/18 PASS

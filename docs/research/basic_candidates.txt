@@ -1,0 +1,149 @@
+
+===== ESP32-S3 WROOM  (q=ESP32-S3-WROOM) =====
+  [扩展库 18 个，仅列前6]
+    C3013946  ESP32-S3-WROOM-1U-N16R8      SMD,19.2x18mm  $5.11 | -103.5dBm -40℃~+65℃ 2.4GHz 20.5dBm 355mA 3V~3.6V 95mA B
+    C2913204  ESP32-S3-WROOM-1-N8R2        SMD,25.5x18mm  $5.0726 | -40℃~+85℃ -98.2dBm 2.4GHz 20.5dBm 355mA 3V~3.6V 97mA Bl
+    C2913201  ESP32-S3-WROOM-1-N8R8        SMD,25.5x18mm  $4.9831 | -104.5dBm -40℃~+65℃ 2.4GHz 20.5dBm 330mA 3V~3.6V 97mA B
+    C2913202  ESP32-S3-WROOM-1-N16R8       SMD,25.5x18mm  $5.1409 | -103.5dBm -40℃~+65℃ 2.4GHz 20.5dBm 355mA 3V~3.6V 95mA E
+    C2913205  ESP32-S3-WROOM-1-N16R2       SMD,25.5x18mm  $4.757 | -103.5dBm -40℃~+85℃ 2.4GHz 20.5dBm 355mA 3V~3.6V 95mA B
+    C2913198  ESP32-S3-WROOM-1-N8          SMD,25.5x18mm  $4.8953 | -40℃~+85℃ -98.2dBm 2.4GHz 20.5dBm 355mA 3V~3.6V 95mA Bl
+
+===== ESP32-S3 通用  (q=ESP32-S3) =====
+  [扩展库 30 个，仅列前6]
+    C3013946  ESP32-S3-WROOM-1U-N16R8      SMD,19.2x18mm  $5.11 | -103.5dBm -40℃~+65℃ 2.4GHz 20.5dBm 355mA 3V~3.6V 95mA B
+    C2913206  ESP32-S3-MINI-1-N8           SMD            $4.6757 | -104.5dBm -40℃~+85℃ 2.4GHz 20.5dBm 330mA 3V~3.6V 97mA B
+    C2913204  ESP32-S3-WROOM-1-N8R2        SMD,25.5x18mm  $5.0726 | -40℃~+85℃ -98.2dBm 2.4GHz 20.5dBm 355mA 3V~3.6V 97mA Bl
+    C2913201  ESP32-S3-WROOM-1-N8R8        SMD,25.5x18mm  $4.9831 | -104.5dBm -40℃~+65℃ 2.4GHz 20.5dBm 330mA 3V~3.6V 97mA B
+    C2913202  ESP32-S3-WROOM-1-N16R8       SMD,25.5x18mm  $5.1409 | -103.5dBm -40℃~+65℃ 2.4GHz 20.5dBm 355mA 3V~3.6V 95mA E
+    C2913205  ESP32-S3-WROOM-1-N16R2       SMD,25.5x18mm  $4.757 | -103.5dBm -40℃~+85℃ 2.4GHz 20.5dBm 355mA 3V~3.6V 95mA B
+
+===== ESP32-S3 MINI  (q=ESP32-S3-MINI) =====
+  [扩展库 4 个，仅列前6]
+    C2913206  ESP32-S3-MINI-1-N8           SMD            $4.6757 | -104.5dBm -40℃~+85℃ 2.4GHz 20.5dBm 330mA 3V~3.6V 97mA B
+    C3013941  ESP32-S3-MINI-1-N4R2         SMD            $4.9555 | -103.5dBm -40℃~+85℃ 2.4GHz 20.5dBm 355mA 3V~3.6V 95mA B
+    C2980299  ESP32-S3-MINI-1U-N8          VFQFN-56-EP    $4.757 | -40℃~+105℃ -98.4dBm 1.8V~3.6V、3V~3.6V 2.4GHz 21dBm 340m
+    C22356044  ESP32-S3-MINI-1U-N4R2        SMD,15.4x15.4mm $4.6992 | -40℃~+85℃ -98.2dBm 2.4GHz 20.5dBm 355mA 3V~3.6V 95mA ES
+
+===== ESP32-C3 MINI  (q=ESP32-C3-MINI) =====
+  [扩展库 5 个，仅列前6]
+    C2838502  ESP32-C3-MINI-1-N4           SMD,16.6x13.2mm $3.8395 | 
+    C2934569  ESP32-C3-MINI-1-H4           SMD,16.6x13.2mm $3.353 | -40℃~+105℃ -96dBm 2.4GHz 20.5dBm 3.3V On-board PCB Ante
+    C41349510  ESP32-C3-MINI-1-H4X          SMD,16.6x13.2mm $3.0795 | -104dBm -40℃~+105℃ 2.4GHz 20.5dBm 350mA 3V~3.6V 82mA ES
+    C3013922  ESP32-C3-MINI-1U-H4          SMD,13.2x12.5mm $3.3042 | -104dBm -40℃~+105℃ 2.4GHz 20.5dBm 350mA 3V~3.6V 82mA Bl
+    C2911374  ESP32-C3-MINI-1U-N4          SMD,13.2x12.5mm $3.1334 | -104dBm -40℃~+85℃ 2.4GHz 20.5dBm 350mA 3V~3.6V 82mA Blu
+
+===== microSD 卡座  (q=Micro SD Card) =====
+  [扩展库 30 个，仅列前6]
+    C393941  TF PUSH                      SMD            $0.0661 | -25℃~+90℃ 2mm Connector and Ejector MicroSD Card (TF Ca
+    C91145  TF-01A                       SMD            $0.192 | 1.85mm Connector and Ejector MicroSD Card (TF Card) Pus
+    C111196  TF-15x15                     SMD            $0.1701 | -25℃~+85℃ 2mm Connector and Ejector MicroSD Card (TF Ca
+    C7529389  TF-CARD H1.8                 SMD            $0.0645 | -40℃~+70℃ 1.8mm Connector and Ejector MicroSD Card (TF 
+    C585350  1040310811                   SMD            $0.6801 | -25℃~+85℃ 1.42mm Connector and Ejector MicroSD Card (TF
+    C720505  TF-115-BCP9                  SMD            $0.097 | -25℃~+85℃ 1.8mm Connector and Ejector MicroSD Card (TF 
+
+===== microSD 卡座2  (q=TF卡座) =====
+  ERROR HTTP Error 400: Bad Request
+
+===== microSD 卡座3  (q=SD卡座) =====
+  ERROR HTTP Error 400: Bad Request
+
+===== FFC 24P 0.5  (q=FFC 24P 0.5mm) =====
+  [扩展库 30 个，仅列前6]
+    C2856805  FPC-05F-24PH20               SMD,P=0.5mm,卧贴 $0.1104 | -25℃~+85℃ 0.3mm 0.5mm 24P 2mm 500mA 50V Bottom Contact 
+    C262669  AFC01-S24FCA-00              SMD,P=0.5mm,卧贴 $0.1201 | -45℃~+85℃ 0.3mm 0.5mm 24P 2mm 500mA 50V Bottom Contact 
+    C262567  AFC07-S24FCA-00              SMD,P=0.5mm,卧贴 $0.1304 | 0.3mm 0.5mm 24P 2mm Bottom Contact Copper alloy Slide L
+    C5213757  HC-FPC-05-09-24RLTAG         SMD,P=0.5mm,卧贴 $0.1844 | -10℃~+50℃ -55℃~+85℃ 0.3mm 0.5mm 1mm 24P 500mA 50V Coppe
+    C48689028  5001-FPC0520-24R1-00         SMD,P=0.5mm,卧贴 $0.0378 | 
+    C262643  AFC07-S24ECA-00              SMD,P=0.5mm,卧贴 $0.1323 | -45℃~+85℃ 0.3mm 0.5mm 24P 2mm 500mA 50V Copper alloy Sl
+
+===== FFC 24P 通用  (q=AFC01-S24FCC) =====
+  [扩展库 1 个，仅列前6]
+    C262276  AFC01-S24FCC-00              SMD,P=0.5mm,卧贴 $0.1273 | 0.3mm 0.5mm 24P 2mm Bottom Contact Copper alloy Hinged 
+
+===== USB-C 16P  (q=TYPE-C-31-M-12) =====
+  [基础库]
+    C34499  KT-0805W                     0805           $0.0202 | -30℃~+85℃ 120° 13172K~100000K 2.6V~3.2V 25mA 350mcd 80m
+  [扩展库 29 个，仅列前6]
+    C7496818  F.0603.00025/P2-0603G1TS2-06 0603           $0.0043 | -40℃~+85℃ 120° 2.6V~2.9V 230mcd 30mA 517nm 520nm~525nm 
+    C965793  XL-1005UGC                   0402           $0.0081 | -40℃~+85℃ 120° 249mcd 25mA 3V 516nm~531nm 531nm 80mW Di
+    C25503345  XL-1005SURC                  0402           $0.0083 | 
+    C51933308  GL0805UG01                   0805           $0.0058 | -40℃~+85℃ 120° 299mcd 3.1V 510nm~531nm 5mA Discrete Dio
+    C165948  TYPE-C-31-M-12               SMD            $0.1858 | -30℃~+80℃ 1 10,000 cycles 16P 20V 5A 7.35mm Female Surf
+    C29780122  GT-TZ084B-H015-L1            SMD-4P,5.2x5.2mm $0.0132 | 
+
+===== USB-C 16P 通用  (q=USB-C 16P) =====
+  [扩展库 30 个，仅列前6]
+    C2765186  TYPE-C 16PIN 2MD(073)        SMD            $0.0742 | -25℃~+85℃ 1 16P 3A 5,000 times 5V Black Female Surface 
+    C165948  TYPE-C-31-M-12               SMD            $0.1858 | -30℃~+80℃ 1 10,000 cycles 16P 20V 5A 7.35mm Female Surf
+    C393939  TYPE-C16PIN                  SMD            $0.0687 | -40℃~+85℃ 1 10,000 Cycles 16P 30V 3A Black Female Surfa
+    C2927038  USB-TYPE-C-018               SMD            $0.0435 | -25℃~+85℃ 1 10000 times 16P 3A 5V 7.35mm Female Surface
+    C3039295  MC-107DMS                    SMD            $0.2325 | 
+    C2927039  USB-TYPE-C-019               SMD            $0.0643 | -25℃~+85℃ 1 16P 3A 5V 7.35mm Female Surface Mount, Righ
+
+===== USB-C  receptacle  (q=USB Type-C 16P) =====
+  [扩展库 30 个，仅列前6]
+    C2765186  TYPE-C 16PIN 2MD(073)        SMD            $0.0742 | -25℃~+85℃ 1 16P 3A 5,000 times 5V Black Female Surface 
+    C165948  TYPE-C-31-M-12               SMD            $0.1858 | -30℃~+80℃ 1 10,000 cycles 16P 20V 5A 7.35mm Female Surf
+    C393939  TYPE-C16PIN                  SMD            $0.0687 | -40℃~+85℃ 1 10,000 Cycles 16P 30V 3A Black Female Surfa
+    C2927038  USB-TYPE-C-018               SMD            $0.0435 | -25℃~+85℃ 1 10000 times 16P 3A 5V 7.35mm Female Surface
+    C3039295  MC-107DMS                    SMD            $0.2325 | 
+    C2927039  USB-TYPE-C-019               SMD            $0.0643 | -25℃~+85℃ 1 16P 3A 5V 7.35mm Female Surface Mount, Righ
+
+===== TP4056  (q=TP4056) =====
+  [扩展库 5 个，仅列前6]
+    C49208530  MSTP4056H(2x2)               DFN-8(2x2)     $0.1131 | 
+    C22451416  TP4056EDTR(XBLW)             ESOP-8         $0.0424 | 
+    C54863579  TP4056-MS-N1                 SOP-8-EP       $0.0572 | SOP-8-EP Battery Management ROHS
+    C25503847  HTP4056                      ESOP-8         $0.0585 | 
+    C49208531  MSTP4056H                    ESOP-8         $0.0847 | 1 1A 4.2V、4.35V 80uA Charging IC Lithium Battery Not su
+
+===== TP4057  (q=TP4057) =====
+  [扩展库 1 个，仅列前6]
+    C5380674  TP4057S6                     SOT-23-6       $0.071 | -40℃~+85℃ 1 25uA 4.24V 4V~6.5V 500mA Charging IC Lithiu
+
+===== 充电IC  (q=Li-ion 充电) =====
+  [基础库]
+    C720477  TS-1088-AR02016              SMD,4x3mm      $0.0557 | -30℃~+80℃ 1.6N 100,000 cycles 12V 2mm 3.9mm 3mm 50mA Bl
+    C318884  TS-1187A-B-A-B               SMD-4P,5.1x5.1mm $0.0197 | -30℃~+85℃ 1.5mm 1.6N 100,000 cycles 12V 5.1mm 5.1mm 50m
+  [扩展库 28 个，仅列前6]
+    C965799  XL-1608SURC-06               0603           $0.0038 | -40℃~+85℃ 120° 2.3V 20mA 225mcd 50mW 620nm~630nm 625nm 
+    C7496818  F.0603.00025/P2-0603G1TS2-06 0603           $0.0043 | -40℃~+85℃ 120° 2.6V~2.9V 230mcd 30mA 517nm 520nm~525nm 
+    C965804  XL-1608UGC-04                0603           $0.005 | -40℃~+85℃ 120° 20mA 3.3V 515nm~535nm 525nm 70mW 810mcd 
+    C2986060  19-217/R6C-AL1M2VY/6T        0603           $0.0152 | -40℃~+85℃ 120° 2.2V 28.5mcd 5mA 60mW 617.5nm~633.5nm 63
+    C51933292  GL0603UR01                   0603           $0.0031 | -40℃~+85℃ 120mcd 120° 2.4V 20mA 620nm~625nm Discrete Di
+    C965812  XL-2012SURC                  0805           $0.0072 | -40℃~+85℃ 120° 2.3V 20mA 230mcd 615nm~630nm 620nm Discr
+
+===== ME6211 3.3  (q=ME6211C33) =====
+  (无结果)
+
+===== XC6206 3.3  (q=XC6206-3.3V) =====
+  (无结果)
+
+===== AMS1117-3.3  (q=AMS1117-3.3) =====
+  [扩展库 10 个，仅列前6]
+    C5120796  AMS1117-3.3V                 SOT-89         $0.0559 | 0℃~+125℃@(Ta) 1 12mA 15V 1A 20mV@(1A) 3.3V Fixed Positi
+    C5120765  AMS1117-3.3V                 SOT-223        $0.0524 | 0℃~+125℃@(Ta) 1 1.4V@(1A) 12mA 15V 1A 3.3V Fixed Over C
+    C5205141  AMS1117-3.3V                 SOT-223        $0.0563 | -20℃~+85℃ 1 1.2A 1.5V@(800mA) 15V 3.3V 5mA Fixed Positi
+    C347224  AMS1117-ADJ                  SOT-223        $0.0432 | -40℃~+125℃ 0.003%Vout 1 1.25V~10V 1.2V@(1A) 18V 1A 5mA 
+    C50379993  AMS1117-3.3V                 SOT-223        $0.0361 | -40℃~+125℃ 1 1.1V@(1A) 15V 1A 2mA 3.3V Fixed Over Tempe
+    C5250991  AMS1117-1.8                  SOT-223-3L     $0.0422 | -40℃~+125℃@(Tj) 0.003%Vout 1 1.4V@(1A) 1.8V 12V 1A 3mA 
+
+===== LDO 3.3V  (q=3.3V LDO SOT-23) =====
+  [扩展库 30 个，仅列前6]
+    C7470756  662K                         SOT-23         $0.0196 | -40℃~+85℃ 1 160mV@(50mA) 3.3V 300mA 3uA 40dB@(1kHz) 8V 
+    C71121  LD1117AG-33-AA3-A-R          SOT-223-4      $0.0729 | -20℃~+125℃@(Tj) 1 1.3V@(1A) 100uV 15V 1A 3.3V 5mA 75dB@
+    C5120765  AMS1117-3.3V                 SOT-223        $0.0524 | 0℃~+125℃@(Ta) 1 1.4V@(1A) 12mA 15V 1A 3.3V Fixed Over C
+    C5370990  TPLP5907MFX-3.3              SOT-23-5       $0.0991 | 1 200mV@(300mA) 2uA 3.3V 300mA 5.5V 51uVrms 75dB@(1kHz)
+    C347215  HT7533S                      SOT-23         $0.0386 | -40℃~+85℃ 1 100mA 100mV@(1mA) 3.3V 30V 3uA Fixed Positi
+    C6862  SPX1117M3-L-3-3/TR           SOT-223-3      $0.1261 | -40℃~+125℃ 0.003%Vout 1 1.3V@(800mA) 10mA 20V 3.3V 70dB
+
+===== 轻触开关  (q=TS-1187A) =====
+  [基础库]
+    C318884  TS-1187A-B-A-B               SMD-4P,5.1x5.1mm $0.0197 | -30℃~+85℃ 1.5mm 1.6N 100,000 cycles 12V 5.1mm 5.1mm 50m
+  [扩展库 29 个，仅列前6]
+    C318889  TS-1187A-C-C-B               SMD-4P,5.1x5.1mm $0.0397 | -30℃~+85℃ 1.7mm 100,000 cycles 12V 2.6N 5.1mm 5.1mm 50m
+    C42420254  TS-1187A-S16                 SMD-4P,5.2x5.2mm $0.0199 | -、-、- -、-、- -、-、- 1.6N、2.6N、2.6N 100,000 cycles、100,000
+    C692460  TS-1187A-B-C-B               SMD-4P,5.1x5.1mm $0.0373 | -30℃~+85℃ 1.6N 1.7mm 100,000 cycles 12V 5.1mm 5.1mm 50m
+    C318887  TS-1187A-C-E-B               SMD-4P,5.1x5.1mm $0.0402 | -30℃~+85℃ 100,000 cycles 12V 2.5mm 2.6N 5.1mm 5.1mm 50m
+    C318888  TS-1187A-C-D-B               SMD-4P,5.1x5.1mm $0.0393 | -30℃~+85℃ 100,000 cycles 12V 2.6N 2mm 5.1mm 5.1mm 50mA 
+    C318886  TS-1187A-C-G-B               SMD-4P,5.1x5.1mm $0.0503 | 

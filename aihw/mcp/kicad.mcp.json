@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "kicad": {
+      "command": "C:\\Users\\LA-GPT\\Desktop\\HardWare\\_toolchain\\tools\\kicad-mcp-pro-4.22.6\\Scripts\\kicad-mcp-pro.exe",
+      "args": [
+        "--transport",
+        "stdio",
+        "--profile",
+        "agent_full",
+        "--mode",
+        "write"
+      ],
+      "env": {
+        "KICAD_MCP_KICAD_CLI": "C:\\Users\\LA-GPT\\Desktop\\HardWare\\_toolchain\\tools\\KiCad-HuaQiu-10.0.7-2\\bin\\kicad-cli.exe"
+      }
+    }
+  }
+}

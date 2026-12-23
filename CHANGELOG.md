@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.5.0 — 2026-12-23
+
+把本机已沉淀但仓库里没有的东西补齐，并给新机器一份可直接贴的部署提示词。
+
+- 新增 `env/DEPLOY-PROMPT.md`：一段可直接贴给新机器 Agent 的部署提示词（先摸底、装一个验一个、大件先问、不写死路径、不碰 token、收尾给验收报告）。
+- 新增 `aihw/`：`_aihw` 的文本部分（`bin/hw.py`、`setup/`、`knowledge/` 含嘉立创 DFM、MiniCam 返工教训与可复用提示词、`mcp/` 三个模板、`template/` 项目脚手架），新机器可从仓库重建；`vendor/kicad-happy` 与 `.venv` 不含在内。
+- 新增 `docs/projects/`：Mark4 / MiniCam2 / spy-cam / pc-performance-cat / xiaozhi-xmini-c3-4g / Xiaoxiaobai 的 md/txt 经验文档；排除 `work/` 过程文件、`audit/orders/` 订单证据，以及 4 个含订单/地址信息的文件。
+- 新增 `docs/research/`：选型约束分析、BOM 定稿与引脚映射、LCSC 核查结果等笔记。
+- 新增 `docs/workspace/README.md`：工作区地图与项目状态。
+- 同步本机 skill 的新增内容到根 skill：`references/mentor-mode.md`（全程导师 / 助手模式）、`scripts/fov_ray_assert.py`、`scripts/wake_level_check.py`，以及 electrical-firmware / mechanical-enclosure / staged-workflow / supply-chain-and-sync / verification-discipline 五份参考文档的新增段落（低功耗唤醒电平真值表、光学窗与 FOV 原则 10、交付前检查项、电池 PH2.0 线序教训、控制组对照）。
+- `SKILL.md` 补"全程导师 / 全程助手模式"一节、评审"先覆盖后取证"（19 维）、自动布线兜底条件；评审清单条目更新为 19 维（v2，Mark4 八轮评审）。
+- `env/README.md` 增加第 10 节 MCP 注册（lceda / kicad / freecad 的启动方式与注意事项），并说明 `_aihw` 可从 `aihw/` 重建。
+- 未纳入：11 个来源未标注的 skill；各项目的设计文件 / Gerber / 固件 / STL（体积大且可能含订单与地址信息）；`_toolchain` 便携版二进制。
+
 ## v1.4.0 — 2026-12-23
 
 把"换一台电脑也能开工"补齐：环境重建指南 + 嘉立创EDA CLI 路线 + 可复现的 skill 分发。
