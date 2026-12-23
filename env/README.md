@@ -6,7 +6,7 @@
 
 - **先探测、再安装、装完就验**。所有路径用变量（`$HOME` / `%USERPROFILE%` / `<ws>`），不要写死用户名或盘符。
 - **工具缺失只降低自动化程度，不降低验证标准**（见根目录 `SKILL.md`）。
-- 大件（KiCad / FreeCAD 便携版、`_aihw`、`_toolchain`）**不在本仓库里**，体积大且含第三方二进制；要么从旧机器整体拷贝，要么按 `docs/toolchain/安装清单.md` 重新下载。
+- 大件（KiCad / FreeCAD 便携版、`_aihw`、`_toolchain`）**不在本仓库里**，含第三方二进制。2026-12-23 实测：KiCad 便携版 93,810 个文件 ≈ 3.19 GB、FreeCAD 便携版 35,637 个文件 ≈ 2.15 GB、`_aihw` 2,603 个文件 ≈ 66 MB（`_toolchain` 整体未测，还含 `libs` / `_downloads` / `_staging` 等，实际更大）。要么从旧机器整体拷贝（走网络或移动硬盘），要么按 `docs/toolchain/安装清单.md` 重新下载。
 - 不要把任何 token、密码、API Key 写进工程、脚本或仓库。
 
 ## 0. 先跑体检，确认缺什么

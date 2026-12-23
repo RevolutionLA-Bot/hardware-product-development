@@ -94,6 +94,16 @@
 - 仓库为**公开**仓库（未登录可取 raw README）。
 - Git 身份与凭据由本机 Git 配置管理；**不要把任何 token / 密钥写进仓库**。
 
+## 工具链体积（2026-12-23 实测）
+
+| 目录 | 文件数 | 体积 |
+| --- | --- | --- |
+| `_toolchain/tools/KiCad-HuaQiu-10.0.7-2` | 93,810 | ≈ 3.19 GB（3,342,055,119 B） |
+| `_toolchain/tools/FreeCAD-1.1.4` | 35,637 | ≈ 2.15 GB（2,308,900,105 B） |
+| `_aihw` | 2,603 | ≈ 66 MB（68,708,863 B） |
+
+`_toolchain` **整体未测**（还含 `libs`、`_downloads`、`_staging`、`freecad-mcp`、`kicad-mcp-pro`、`autoroute` 等），实际占用比上表更大。结论：这三块都不适合进仓库；换机器时整体拷贝或按 `docs/toolchain/安装清单.md` 重新下载。
+
 ## 证据来源
 
 本会话实测（2026-12-17 ~ 12-23）、`docs/workspace/AGENTS.md`（2026-12-13 核实）、`docs/toolchain/安装清单.md`（2026-11-19）、`docs/toolchain/_aihw-部署报告_2026-11-21.md`、`docs/toolchain/_aihw-doctor-report-2026-12-18.md`。
