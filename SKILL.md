@@ -1,6 +1,6 @@
 ---
 name: hardware-product-development
-description: 用可制造、可验证、可复现的方式开发实体硬件产品（PCB + 固件 + 3D 外壳 + 制造文件的一体化项目），也用于独立评审/复审别人（或 AI）生成的硬件设计。当用户要从零设计或改版一块电路板/带外壳的硬件产品，要跑 ERC/DRC、布线、Gerber/BOM/CPL、3D 打印外壳、固件联调，或要判断一个硬件项目"是不是真的能打样、有没有隐藏缺陷"时使用。核心是"阶段门 + 单一事实源 + 能证伪的验证 + 设计闭环与成品可用分离"，专治自证型检查、文档漂移、料号与封装不符、修复过冲和跨域返工。触发词：硬件产品设计、画 PCB、原理图、布线、打样、可制造、DFM/DFT、外壳设计、硬件评审、复审、找缺陷、DRC/ERC、Gerber、BOM、CPL、固件联调、摄像头/模组硬件集成。若工作区存在 `_aihw` 工具链，优先用 `hw gates/manifest`、kicad-happy 与 FreeCAD MCP 做现场验证。
+description: 用可制造、可验证、可复现的方式开发实体硬件产品（PCB + 固件 + 3D 外壳 + 制造文件的一体化项目），也用于独立评审/复审别人（或 AI）生成的硬件设计。当用户要从零设计或改版一块电路板/带外壳的硬件产品，要跑 ERC/DRC、布线、Gerber/BOM/CPL、3D 打印外壳、固件联调，或要判断一个硬件项目"是不是真的能打样、有没有隐藏缺陷"时使用。核心是"阶段门 + 单一事实源 + 能证伪的验证 + 设计闭环与成品可用分离"，专治自证型检查、文档漂移、料号与封装不符、修复过冲和跨域返工。触发词：硬件产品设计、画 PCB、原理图、布线、打样、可制造、DFM/DFT、外壳设计、硬件评审、复审、找缺陷、DRC/ERC、Gerber、BOM、CPL、固件联调、摄像头/模组硬件集成。若工作区存在 `_aihw` 工具链，优先用 `hw gates/manifest`、kicad-happy 与 FreeCAD MCP 做现场验证。走嘉立创EDA专业版 CLI（`lceda-pro` / 官方 `easyeda-cli`、`.eprj3` 工程）时同样适用，路线选择与阶段门映射见 `references/lceda-cli-route.md`。
 agent_created: true
 ---
 
@@ -44,6 +44,31 @@ agent_created: true
 - 用户说"不确定就继续改""不要拿待验证掩盖缺陷""你作为审核方找问题"时。
 - 产品复杂度升级（多板/多主控/高速信号/多电源域/并行开发/量产认证）时，先读 `references/complex-products.md` 判定 L1/L2/L3，再按等级套用本文阶段门。
 
+## 开工第一句话（记不住就复制这段）
+
+**做新板：**
+
+```
+我要做一块 <板名>，需求：<功能 / 非目标 / 尺寸 / 续航 / 成本上限 / 验收标准>。
+按 hardware-product-development 的阶段门走：先判复杂度（L1/L2/L3），把接口契约（板框/安装孔/连接器位置与朝向/按键开口/线序）冻成表给我确认；
+关键器件先锁 SKU + 库存 + 数据手册；原理图完成后导出网表并停下，等我人工核对通过再进 PCB；
+DRC 要 0 个 error（warning 单独列）；制造包现场重导比对；下单链接只返回给我，不要替我打开页面。
+每条结论都要能证伪：现场重跑 + 从数据手册/公式算期望值 + 坏样本反证。
+```
+
+走嘉立创EDA CLI 时用 `references/lceda-cli-route.md` 里那条更具体的版本；评审 / 蓝军入口的提示词也在那里。
+
+## 工具链路线（开工先选一条，一块板只选一条）
+
+| | 路线 A：KiCad | 路线 B：嘉立创EDA 专业版 CLI |
+| --- | --- | --- |
+| 工程文件 | `.kicad_sch` / `.kicad_pcb` | `.eprj3`（`sch/*.esch2`、`pcb/*.epcb2`） |
+| 执行层 | `_aihw`（`hw doctor/gates/manifest`）、kicad-happy、FreeCAD MCP | `lceda-pro`（流程层）+ 官方 `easyeda-cli`（机制层） |
+| 深度分析 | `kicad` / `spice` / `emc` skill | 官方扩展与 skill（KiPI 电源完整性、Freerouting/DeepPCB 布线、原理图审查） |
+| 详见 | `references/local-toolchain.md` | `references/lceda-cli-route.md` |
+
+阶段门、单一事实源、证伪纪律两条路线通用；下面阶段门表里的产物名按路线替换即可。
+
 ## 阶段门（不可跳级）
 
 上一阶段退出条件不满足，禁止进入下一阶段。**在错误上游精修下游 = 把返工成本乘以层数。**
@@ -56,6 +81,8 @@ agent_created: true
 | 3 制造包 | Gerber/BOM/CPL/钻孔/发布清单 | 现场重导逐字节一致；三方位号/坐标一致；料号在库；无旧版本残留 |
 | 4 3D 外壳 | STL × N + 装配验证 | 真实包络零干涉；水密单连通；行程分段断言 + 坏样本反证 |
 | 5 实物验证 | 首件 + 试装 + 测试记录 | 数字阶段无法完成，单列为未消解风险，不承诺一次成功 |
+
+路线 B（嘉立创EDA）的产物对应与每道门的具体做法见 `references/lceda-cli-route.md`；那边的 DRC 判据是「详细模式 0 个 error」，因为布尔门禁会把 warning 也算不通过。
 
 详细清单与案例见 `references/staged-workflow.md`。
 
@@ -152,6 +179,8 @@ agent_created: true
 
 ## 执行层：优先使用本地工具链（若存在）
 
+本节是路线 A（KiCad）的执行层。走路线 B（嘉立创EDA CLI）时，执行层换成 `lceda-pro`（流程层）+ 官方 `easyeda-cli`（机制层），见 `references/lceda-cli-route.md`；新机器怎么把环境装齐见 `env/README.md`。
+
 工作区若存在 `_aihw/bin/hw.py`，它是本 skill 的可选执行层：把阶段门变成现场命令，而不是口头检查。开工先探测：
 
 ```bash
@@ -188,6 +217,10 @@ python _aihw/bin/hw.py doctor
 - `references/supply-chain-and-sync.md` — 供应链核对、MPN/库存/替代料、三线版本同步、案例库。
 - `references/audit-playbook.md` — 评审角色、严重度、证据账本、报告模板、停止规则、命令附录。
 - `references/local-toolchain.md` — 本地执行层：hw doctor/new/gates/manifest/status/report、kicad-happy 深度分析、ESP-IDF 构建、FreeCAD MCP、假 FAIL 排查。
+- `references/lceda-cli-route.md` — 路线 B（嘉立创EDA CLI）：两个 CLI skill 的分工、阶段门到 `.eprj3` 的映射、DRC 判据与坑、开工/评审提示词、已知限制、与其他 skill 的交接。
+- `references/review-checklists.md` — 评审清单库：18 维覆盖矩阵、各域清单、RTM 与降额表模板、常见假 PASS 案例。
+- `env/README.md` — 在新机器上重建 AI 硬件开发环境（分步安装 + 验证命令 + 已知坑）；`env/machine-baseline.md` 是本机实测基线。
+- `skills/README.md` — 哪些 skill 随仓库分发、哪些按官方来源安装、哪些来源未标注只能从旧机器拷贝。
 - `references/complex-products.md` — 复杂产品升级：L1/L2/L3 分级、架构门与接口矩阵、RTM、分层自动化验证、SI/PI、并行开发、合规量产、从头做复杂产品的前置动作清单。
 - `references/jlc-ordering.md` — 嘉立创下单实战（AI 代操作到付款前）：下单前门禁、PCB/SMT/3D 打印各选项、故障兜底、配件采购，以及 spy-cam 项目的真实下单复盘。
 - `scripts/audit_skeleton.py` — 现场核验骨架（现场重导 + 公式断言 + 反证）。

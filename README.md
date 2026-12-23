@@ -185,6 +185,29 @@ python scripts/audit_skeleton.py
 
 ---
 
+---
+
+## 在新机器上重建 AI 硬件开发环境
+
+换电脑不用重新摸索：`env/` 是一份给 Agent 看的环境重建指南加只读体检脚本，`skills/` 说明哪些 skill 随仓库走、哪些按官方来源安装。
+
+| 目录 | 内容 |
+|---|---|
+| `env/README.md` | 分步安装（运行时 / 嘉立创EDA / KiCad + FreeCAD 便携版 / `_aihw` / ESP-IDF / skills）、每步验证命令、已知坑 |
+| `env/machine-baseline.md` | 一台真实机器的实测基线（版本、路径、验证命令），带日期，仅作参考 |
+| `env/verify-env.sh` · `env/verify-env.ps1` | 只读体检：打印版本与关键路径，不安装、不启动、不关闭任何程序 |
+| `skills/` | 随仓库分发的 `lceda-pro`（嘉立创EDA CLI 流程层）+ 官方 `easyeda-cli` 的固定版本安装说明 |
+| `docs/workspace/` | 工作区规约（工具链登记、EDA 政策、六条硬规则）、标准流程、导师指南 |
+| `docs/toolchain/` | 工具链安装清单、`_aihw` 部署报告与体检报告 |
+
+一条命令装三个 skill（`hardware-product-development` + `hardware-copilot` + `lceda-pro`）：
+
+```bash
+bash install.sh ~/.qoder-cn/skills
+```
+
+---
+
 ## 贡献
 
 欢迎 Issue / PR。提交判据时请保持三条：

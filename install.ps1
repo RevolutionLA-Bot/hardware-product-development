@@ -26,4 +26,15 @@ if (Test-Path $Companion) {
     Write-Host "Installed to $Dest2"
 }
 
+$Lceda = Join-Path $Source "skills\lceda-pro"
+if (Test-Path $Lceda) {
+    $Dest3 = Join-Path $Target "lceda-pro"
+    New-Item -ItemType Directory -Force -Path $Dest3 | Out-Null
+    Copy-Item -Path (Join-Path $Lceda "SKILL.md") -Destination $Dest3 -Force
+    $LcedaRef = Join-Path $Lceda "references"
+    if (Test-Path $LcedaRef) { Copy-Item -Path $LcedaRef -Destination $Dest3 -Recurse -Force }
+    Write-Host "Installed to $Dest3"
+}
+
 Write-Host "Restart or reload your agent runtime to pick up the skill."
+Write-Host "Qoder 用户请把 -Target 传成 $HOME\.qoder-cn\skills；官方 easyeda-cli 的安装见 skills/README.md。"

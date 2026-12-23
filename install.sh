@@ -20,4 +20,15 @@ if [ -d "$src/hardware-copilot" ]; then
   echo "Installed to $dest2"
 fi
 
+if [ -d "$src/skills/lceda-pro" ]; then
+  dest3="$target/lceda-pro"
+  mkdir -p "$dest3"
+  cp -R "$src/skills/lceda-pro/SKILL.md" "$dest3/"
+  if [ -d "$src/skills/lceda-pro/references" ]; then
+    cp -R "$src/skills/lceda-pro/references" "$dest3/"
+  fi
+  echo "Installed to $dest3"
+fi
+
 echo "Restart or reload your agent runtime to pick up the skill."
+echo "Qoder 用户请把目标目录传成 ~/.qoder-cn/skills；官方 easyeda-cli 的安装见 skills/README.md。"

@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.4.0 — 2026-12-23
+
+把"换一台电脑也能开工"补齐：环境重建指南 + 嘉立创EDA CLI 路线 + 可复现的 skill 分发。
+
+- 新增 `env/`：`README.md`（分步安装 + 验证命令 + 已知坑）、`machine-baseline.md`（本机实测基线，带日期）、`verify-env.sh` / `verify-env.ps1`（只读体检）。
+- 新增 `references/lceda-cli-route.md`：路线 B（嘉立创EDA CLI）——两个 CLI skill 的分工、阶段门到 `.eprj3` 的映射、DRC 判据（详细模式 0 个 error；布尔门禁把 warning 也算不通过）、开工/评审提示词、已知限制、与其他 skill 的交接。
+- 新增 `references/review-checklists.md`：18 维评审覆盖矩阵与各域清单（此前只存在于本机 skill 目录）。
+- 新增 `skills/lceda-pro/`：嘉立创EDA CLI 流程层 skill（官方资料索引、本机已核实签名、路线 A/B 片段、验收与提示词模板）。
+- 新增 `skills/README.md`：随仓库分发 / 按官方来源安装（`easyeda-cli` 固定 commit + SHA256）/ 来源未标注的 11 个 skill 如何处理。
+- 新增 `docs/workspace/`（工作区规约、标准流程、导师指南）与 `docs/toolchain/`（安装清单、`_aihw` 部署与体检报告）。
+- `SKILL.md` 增加"开工第一句话"与"工具链路线"两节；阶段门、执行层、资源清单同步路线 B 指引。
+- `install.sh` / `install.ps1` 现在一并安装 `lceda-pro`，并提示 Qoder 的 skills 目录。
+- 证据来源：2026-12-17 ~ 12-23 本机实测。期间客户端从 4.1.126 自动升级到 4.1.128，已核对的命令与 API 签名两版一致；官方文档与本机存在已知差异（如官方 README 的 `session open`），一律以本机 `--help` / `doc api` 为准。
+
 ## v1.3.1 — 2026-12-05
 
 两套 skill 合并到同一个仓库分发。
