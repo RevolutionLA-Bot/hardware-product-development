@@ -6,9 +6,16 @@ TOOLS="$ROOT/_toolchain/tools"
 
 KICAD_BIN="$(find "$TOOLS" -maxdepth 4 -type f -name kicad-cli.exe 2>/dev/null | head -1)"
 if [ -n "$KICAD_BIN" ]; then
-  export KICAD_CLI="$KICAD_BIN"
+  export KICAD_CLI="$(cygpath -w "$KICAD_BIN" 2>/dev/null || echo "$KICAD_BIN")"
   export PATH="$(dirname "$KICAD_BIN"):$PATH"
-  echo "KiCad CLI : $KICAD_BIN"
+  echo "KiCad CLI : $KICAD_CLI"
+fi
+
+FREECAD_BIN="$(find "$TOOLS" -maxdepth 5 -type f -name FreeCADCmd.exe 2>/dev/null | head -1)"
+if [ -n "$FREECAD_BIN" ]; then
+  export FREECAD_CMD="$(cygpath -w "$FREECAD_BIN" 2>/dev/null || echo "$FREECAD_BIN")"
+  export PATH="$(dirname "$FREECAD_BIN"):$PATH"
+  echo "FreeCADCmd: $FREECAD_CMD"
 fi
 
 IDF="$(ls -d "$HOME"/esp/*/esp-idf 2>/dev/null | sort -V | tail -1)"

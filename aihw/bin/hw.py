@@ -32,13 +32,28 @@ from pathlib import Path
 
 HOME = Path.home()
 AIHW = Path(__file__).resolve().parent.parent
-SKILL_DIRS = (HOME / '.agents' / 'skills', HOME / '.workbuddy' / 'skills')
+
+
+def _detect_workspace():
+    """工作区根：HW_WORKSPACE > 本文件上两级 > 旧机默认路径。"""
+    env = os.environ.get('HW_WORKSPACE')
+    if env and Path(env).is_dir():
+        return Path(env)
+    if (AIHW / '_toolchain').is_dir() or (AIHW.parent / '_toolchain').is_dir():
+        return AIHW.parent
+    return HOME / 'Desktop' / 'HardWare'
+
+
+WORKSPACE = _detect_workspace()
+SKILL_DIRS = (HOME / '.qoder-cn' / 'skills', HOME / '.agents' / 'skills',
+              HOME / '.workbuddy' / 'skills')
 SKILL_SCRIPTS = next(
     (d / 'hardware-product-development' / 'scripts' for d in SKILL_DIRS
      if (d / 'hardware-product-development' / 'scripts').exists()),
-    SKILL_DIRS[1] / 'hardware-product-development' / 'scripts')
-REPO_SCRIPTS = HOME / 'Desktop' / 'HardWare' / 'Projects' / 'hardware-product-development' / 'scripts'
-TOOLCHAIN = HOME / 'Desktop' / 'HardWare' / '_toolchain'
+    SKILL_DIRS[0] / 'hardware-product-development' / 'scripts')
+REPO_SCRIPTS = Path(os.environ.get('HW_REPO_SCRIPTS') or
+                    WORKSPACE / 'Projects' / 'hardware-product-development' / 'scripts')
+TOOLCHAIN = Path(os.environ.get('HW_TOOLCHAIN') or WORKSPACE / '_toolchain')
 VERSION = '1.0.0'
 
 
@@ -83,7 +98,8 @@ def find_kicad_cli():
 
 
 def find_freecadcmd():
-    for cand in (os.environ.get('FREECAD_CMD'), shutil.which('FreeCADCmd')):
+    for cand in (os.environ.get('FREECAD_CMD'), os.environ.get('FREECADCMD'),
+                 shutil.which('FreeCADCmd'), shutil.which('freecadcmd')):
         if cand and Path(cand).exists():
             return Path(cand)
     hits = sorted((TOOLCHAIN / 'tools').glob('FreeCAD-*/**/FreeCADCmd.exe'))
@@ -191,7 +207,8 @@ def cmd_doctor(args):
     rec('FreeCAD MCP addon', fc_addon.exists(), fc_addon, required=False)
 
     libs = TOOLCHAIN / 'libs'
-    rec('KiCad libs', (libs / 'kicad-footprints-master').exists(), libs, required=False)
+    fp_libs = sorted(libs.glob('kicad-footprints*')) if libs.is_dir() else []
+    rec('KiCad libs', bool(fp_libs), fp_libs[0] if fp_libs else libs, required=False)
 
     for name in ('freecad.mcp.json', 'kicad.mcp.json'):
         p = AIHW / 'mcp' / name

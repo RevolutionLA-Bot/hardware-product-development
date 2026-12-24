@@ -1,6 +1,6 @@
 # 用法（必须点号加载，环境变量才会留在当前会话）：
 #   . C:\Users\LA-GPT\Desktop\HardWare\_aihw\setup\env.ps1
-$root = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
+$root = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path))
 $toolchain = Join-Path $root '_toolchain\tools'
 
 # 从 Git Bash 启动 PowerShell 时会继承 MSYSTEM，ESP-IDF 会拒绝初始化
@@ -18,7 +18,7 @@ if ($kicad) {
 $freecad = Get-ChildItem (Join-Path $toolchain 'FreeCAD-*\FreeCAD_*\bin\FreeCADCmd.exe') -ErrorAction SilentlyContinue |
     Select-Object -First 1
 if ($freecad) {
-    $env:FREECADCMD = $freecad.FullName
+    $env:FREECAD_CMD = $freecad.FullName
     Write-Host "FreeCADCmd: $($freecad.FullName)"
 }
 

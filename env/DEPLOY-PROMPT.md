@@ -22,6 +22,8 @@ https://gitcode.com/LLLAAAAA/hardware-product-development
 8. MCP：按 aihw/mcp/ 里的三个模板注册 lceda（lceda-pro.exe --mcp stdio）、kicad（kicad-mcp-pro，env 里指到 kicad-cli）、freecad（uvx freecad-mcp，需先在 FreeCAD 里启动 RPC Server）。MCP 不是必须的，门禁不依赖它；注册完逐个确认能连上，连不上就如实报告，不要假装可用。
 9. 安全：不要把任何 token、密码、API Key 写进仓库、工程文件或脚本；不要动我已有的工程和数据；删除、覆盖、卸载、强制推送这类操作先问我。
 10. 收尾给我一份验收报告：每个组件的实测版本 + 验证命令的真实输出、仍缺失的项、以及一个最小实跑结果（用 lceda-pro 建一个空工程并导出网表，确认磁盘上真有产物）。
+11. 验收只开你自己新建的工程，不要 open 我已有的工程。客户端启动时会同步工程目录，open 已有工程会改动它的 mtime；一旦需要取证，先记录文件大小与 SHA256，打开后必须比对并如实说明是否一致。
+12. 收尾必须关掉你自己开的会话：`lceda-pro session list` 找出 origin=cli 的全部会话，逐个 `lceda-pro session close --session <id> --destroy true`，再 `lceda-pro stop` 确认没有残留 lceda-pro 进程。origin=user 的窗口一律不动。
 ```
 
 ---
