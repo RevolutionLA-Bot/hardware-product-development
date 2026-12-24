@@ -30,5 +30,15 @@ if [ -d "$src/skills/lceda-pro" ]; then
   echo "Installed to $dest3"
 fi
 
+if [ -d "$src/skills/ai-hardware-project" ]; then
+  dest4="$target/ai-hardware-project"
+  mkdir -p "$dest4"
+  cp -R "$src/skills/ai-hardware-project/SKILL.md" "$dest4/"
+  if [ -d "$src/skills/ai-hardware-project/references" ]; then
+    cp -R "$src/skills/ai-hardware-project/references" "$dest4/"
+  fi
+  echo "Installed to $dest4"
+fi
+
 echo "Restart or reload your agent runtime to pick up the skill."
 echo "Qoder 用户请把目标目录传成 ~/.qoder-cn/skills；官方 easyeda-cli 的安装见 skills/README.md。"
