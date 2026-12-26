@@ -8,3 +8,6 @@ Thumbs.db
 *.log
 # Python 虚拟环境（约 60 MB，不进仓库）
 .venv/
+
+# 门禁体检报告（每次运行都会重写；需留档时按日期归档到 docs/toolchain/）
+_aihw/doctor-report.md
