@@ -6,3 +6,5 @@ Thumbs.db
 .idea/
 .vscode/
 *.log
+# Python 虚拟环境（约 60 MB，不进仓库）
+.venv/
